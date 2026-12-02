@@ -17,18 +17,20 @@
  * switch to follow.
  */
 body {
-	--band: #faf3e4;
-	--ink: #211d17;
-	--dim: #6f6656;
-	--line: #e9dfc8;
-	--card: #ffffff;
-	--cream: #f1e6c8;
-	--mark: #c44400;
-	--link: #a83800;
-	--accent2: #c44400;
-	--display: 'IBM Plex Mono', ui-monospace, monospace;
-	--body: 'Figtree', system-ui, sans-serif;
-	--dls: -.028em;
+	--band: #eef7e1;
+	--ink: #1c3016;
+	--dim: #46593c;
+	--line: #dcd0ad;
+	--card: #fffdf6;
+	--cream: #fdf1da;
+	--mark: #8a6a3a;
+	--link: #2c6a1c;
+	--accent2: #4d7a2e;
+	--mono: 'Ubuntu Mono', 'DejaVu Sans Mono', ui-monospace, monospace;
+	--display: var(--mono);
+	--body: 'Alegreya Sans', 'Gill Sans', 'Segoe UI', system-ui, sans-serif;
+	--carve-face: 'Forum', 'Palatino Linotype', Palatino, Georgia, serif;
+	--dls: 0;
 }
 
 /* The canvas otherwise inherits the admin's own font stack, which makes every

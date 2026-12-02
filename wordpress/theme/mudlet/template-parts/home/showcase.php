@@ -32,12 +32,12 @@ $mudlet_shots = mudlet_front_thumbs( 3 );
 		 * keeps the look: #site .head .eyebrow outranks #site .head h2.
 		 */
 		?>
-		<div class="head">
+		<div class="head" data-x=".5">
 			<h2 class="eyebrow"><?php esc_html_e( 'why mudlet', 'mudlet' ); ?></h2>
 		</div>
 
 		<?php if ( $mudlet_cards ) : ?>
-			<div class="cards">
+			<div class="cards" data-x=".5">
 				<?php foreach ( $mudlet_cards as $mudlet_card ) : ?>
 					<div class="card">
 						<?php mudlet_front_card_art( (string) ( $mudlet_card['art'] ?? '' ) ); ?>
@@ -60,7 +60,7 @@ $mudlet_shots = mudlet_front_thumbs( 3 );
 			 * ended up at three different sizes and gaps.
 			 */
 			?>
-			<div class="head">
+			<div class="head" data-x=".5">
 				<p class="eyebrow">
 					<?php esc_html_e( 'from the community', 'mudlet' ); ?>
 					<span>
@@ -71,7 +71,7 @@ $mudlet_shots = mudlet_front_thumbs( 3 );
 				</p>
 			</div>
 
-			<div class="shots">
+			<div class="shots" data-x=".5">
 				<?php
 				/*
 				 * No caption. Which game a screenshot is from is a caption's

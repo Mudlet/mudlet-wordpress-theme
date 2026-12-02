@@ -62,7 +62,7 @@ requires the package.
 | `site.lua` | `SITE` — the shape of the seed's answer, and the fallback |
 | `inventory.lua` | the one generated file: every module the build zipped, and its size |
 | `seed.lua` | the one request that replaces what it can reach |
-| `download.lua` | the crates and the orange button — one release, described twice |
+| `download.lua` | the crates and the green button — one release, described twice |
 | `rooms/init.lua` | assembles `D.rooms` from one file per room |
 | `rooms/*.lua` | nine rooms, one file each |
 | `people.lua` | `MAKERS`, and everything the sage says out of it |
@@ -116,9 +116,8 @@ world and the version moves; rebuild an untouched world and it does not.
 Bump the number in `config.lua` for a release, not for an edit.
 
 `src/embed.css` also shrinks the command bar and sets the console type to the
-hero terminal's own 12.48px/1.8, so the swap from the scripted session to the
-live one doesn't move the text. The font *family* still differs — the page
-uses IBM Plex Mono, the client Mudlet's Bitstream Vera Sans Mono.
+hero terminal's own 14px/1.6 in Ubuntu Mono, so the swap from the scripted
+session to the live one doesn't move the text.
 
 ## The world itself
 
@@ -233,7 +232,7 @@ own comments are full of things that look exactly like one: the palette in
 parse what it is handed, and it needs `setFgColor` around it to come out any
 colour at all.
 
-Two kinds of clickable text, one rule: **underlined means clickable, orange
+Two kinds of clickable text, one rule: **underlined means clickable, yellow
 means it leaves the site.** Every noun, exit and suggested command prints as a
 link, so the whole world is playable with a mouse, which is what most visitors
 will try first in a hero. `say()` in `core.lua` is the single output path —

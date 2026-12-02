@@ -136,4 +136,14 @@ $mudlet_languages = mudlet_languages();
 		</div>
 	</header>
 
+	<?php if ( ! is_front_page() ) : ?>
+		<div class="horizon" aria-hidden="true">
+			<svg viewBox="0 0 1000 80" preserveAspectRatio="none" focusable="false">
+				<path class="horizon__far" d="M430 34 C560 8 700 -2 820 10 S960 26 1000 20 L1000 80 L430 80 Z"/>
+				<path class="horizon__mid" d="M0 24 C150 18 320 36 520 56 S850 60 1000 46 L1000 80 L0 80 Z"/>
+				<path class="horizon__near" d="M0 66 C200 56 420 74 640 72 S900 56 1000 62 L1000 80 L0 80 Z"/>
+			</svg>
+		</div>
+	<?php endif; ?>
+
 	<div id="content">
