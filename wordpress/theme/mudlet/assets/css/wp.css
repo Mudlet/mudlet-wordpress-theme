@@ -309,7 +309,7 @@
 #site .mkgrid {
 	display: grid;
 	gap: .7rem;
-	grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
 }
 #site .mkcard {
 	display: grid;
@@ -382,7 +382,7 @@
 
 /* The past contributors are twenty-two of the thirty. Same card, tighter: the
    sentences are shorter and the grid would otherwise run down the page. */
-#site .mkgrid--past { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+#site .mkgrid--past { grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); }
 #site .mkgrid--past .mkcard { padding: .8rem .9rem; }
 #site .mkgrid--past .mkface { width: 2.1rem; height: 2.1rem; }
 #site .mkgrid--past .mkinit { font-size: .68rem; }
@@ -632,7 +632,7 @@
 #site .gshelf {
 	display: grid;
 	gap: .8rem;
-	grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr));
 }
 #site .gshelf__cta { margin-top: clamp(2rem, 4vw, 2.75rem); }
 
@@ -1032,7 +1032,7 @@
 #site .ctlinks {
 	display: grid;
 	gap: .7rem;
-	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
 }
 #site .ctlink {
 	display: grid;

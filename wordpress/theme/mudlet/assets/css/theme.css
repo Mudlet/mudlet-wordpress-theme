@@ -984,7 +984,7 @@ button{font:inherit; color:inherit}
 
 /* 17rem lands three per row, so five cards break 3+2 rather than
    stranding the fifth alone on a second row */
-#site .ways{display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+#site .ways{display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
 #site .way{background:var(--card); border:1px solid var(--line); border-radius:12px;
   padding:1.15rem 1.25rem 1.25rem}
 #site .way > svg{width:1.3rem; height:1.3rem; color:var(--mark); margin-bottom:.7rem}
@@ -1047,7 +1047,7 @@ button{font:inherit; color:inherit}
   border-radius:4px; white-space:normal; word-break:normal; font-size:.85em}
 
 /* said once, not once per platform tab as the current page does */
-#site .calls{display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+#site .calls{display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr))}
 #site .call{background:var(--band); border:1px solid var(--line); border-left:3px solid var(--mark);
   border-radius:0 12px 12px 0; padding:1.15rem 1.3rem}
 #site .call h3{font-size:.98rem; margin-bottom:.35rem; display:flex; align-items:center; gap:.5rem}
@@ -1090,7 +1090,7 @@ button{font:inherit; color:inherit}
 
 /* — prose — */
 #site .sec{padding-block:var(--secpad)}
-#site .split{display:grid; grid-template-columns:repeat(auto-fit,minmax(19rem,1fr)); gap:2.75rem}
+#site .split{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr)); gap:2.75rem}
 #site .split h2{font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.08; margin-bottom:1.2rem}
 #site .split p{color:var(--ink-soft); margin-bottom:1rem}
 #site .split__note{margin-top:1rem}
@@ -1112,7 +1112,7 @@ button{font:inherit; color:inherit}
 
 /* — news — */
 #site .newsband{background:var(--band); border-block:1px solid var(--line); padding-block:var(--secpad)}
-#site .ncards{display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:1.1rem}
+#site .ncards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap:1.1rem}
 #site .ncard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.3rem 1.35rem;
   text-decoration:none; display:flex; flex-direction:column; gap:.5rem; transition:.15s}
 #site .ncard:hover{box-shadow:0 14px 30px -18px rgba(var(--sh),.5)}
@@ -1239,7 +1239,7 @@ button{font:inherit; color:inherit}
      closing strip and stays a third of the height. */
   #site .rail{position:static; margin-top:1.25rem; padding-top:1.9rem;
     border-top:1px solid var(--line); display:grid; align-items:start;
-    grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:1.6rem 2.25rem}
+    grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap:1.6rem 2.25rem}
 }
 
 /* ── the rail ──────────────────────────────────────────────────────
@@ -1442,7 +1442,7 @@ button{font:inherit; color:inherit}
 #site .outline > b{display:block; font-family:var(--display); font-size:.72rem;
   font-weight:500; letter-spacing:.11em; text-transform:uppercase; color:var(--dim);
   padding-bottom:.55rem; margin-bottom:.55rem; border-bottom:1px solid var(--line)}
-#site .olist{display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));
+#site .olist{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));
   gap:.1rem .9rem; counter-reset:o}
 /* The rail is 15.5rem, narrower than one auto-fit track asks for: say one
    column rather than leave the grid to overflow its panel. */

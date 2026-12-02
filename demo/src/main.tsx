@@ -75,6 +75,15 @@ const brand: BrandConfig = {
     Landing: AutoLanding,
 };
 
+// The client autofocuses its command line, and from inside an iframe that
+// scrolls the host page down to the hero, so hold still until the visitor acts.
+const focus = HTMLElement.prototype.focus;
+let still = true;
+for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { still = false; }, { capture: true, once: true });
+HTMLElement.prototype.focus = function (options?: FocusOptions) {
+    focus.call(this, still ? { ...options, preventScroll: true } : options);
+};
+
 createRoot(document.getElementById('root')!).render(<MudletWebApp brand={brand} />);
 
 // The page keeps its static terminal on screen until the client has actually
