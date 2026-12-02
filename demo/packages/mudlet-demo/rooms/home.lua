@@ -15,8 +15,8 @@ return {
     -- A function, not a string: the shelves hold however many worlds Mudlet
     -- currently ships, and the room is described after the seed lands.
     desc = function()
-        return 'A wide room under a banner in letters the colour of a struck match: '
-            .. 'play immersive, multiplayer, pure-text games. Below it, one orange '
+        return 'A wide room under a banner in letters cut deep into a sandstone arch: '
+            .. 'play immersive, multiplayer, pure-text games. Below it, one green '
             .. 'button, worn smooth in the middle. Shelves down the near wall hold '
             .. spell(SITE.games.count) .. ' boxed worlds. On a plinth in the centre '
             .. 'someone has left a terminal running a small MUD; you lean over it, '
@@ -35,11 +35,11 @@ return {
             end,
         },
         {
-            name = 'the orange button',
-            keys = { 'button', 'orange button', 'download button' },
+            name = 'the green button',
+            keys = { 'button', 'green button', 'orange button', 'download button' },
             grab = press,
             look = function()
-                say(C.text, 'Big. Orange. Worn smooth by a great many hands. It reads DOWNLOAD ',
+                say(C.text, 'Big. Green. Worn smooth by a great many hands. It reads DOWNLOAD ',
                     'MUDLET, and it is not a metaphor for anything — it does that.')
                 local build = currentBuild()
                 if build then

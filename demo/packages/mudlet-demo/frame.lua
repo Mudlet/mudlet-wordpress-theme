@@ -109,7 +109,7 @@ local function draw(shot, path)
         background-repeat: no-repeat;
         background-position: center;
         background-size: contain;
-        background-color: #1b1611;
+        background-color: #0f1a14;
         border: 1px solid #6f9cb8;
     ]], path))
     hung:show()

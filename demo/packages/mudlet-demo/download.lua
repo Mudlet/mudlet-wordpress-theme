@@ -1,6 +1,6 @@
 -- The crates and the button ---------------------------------------------------
 --
--- What the vault is stacked with and what the orange button on the front page
+-- What the vault is stacked with and what the green button on the front page
 -- does, which are the same release described twice. Shared by rooms/home.lua,
 -- rooms/vault.lua and the `download` verb.
 
@@ -43,7 +43,7 @@ local function crateLines(name)
     say(C.dim, '  ', link(crateLabel(name), build.url or SITE.release.url))
 end
 
--- The orange button ----------------------------------------------------------
+-- The green button -----------------------------------------------------------
 --
 -- The button on the front page is labelled DOWNLOAD MUDLET, so it downloads
 -- Mudlet: the build for the machine the visitor is reading this on, the same

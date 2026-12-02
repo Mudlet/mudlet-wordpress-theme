@@ -116,15 +116,15 @@ end
 
 local ROOM, PLACE = ids(), layout()
 
-local ENV = 200   -- one custom env colour, so the rooms are the site's orange
+local ENV = 200   -- one custom env colour, so the rooms are the site's path yellow
 
 function D.buildMap()
     local existing = getAreaTable()[AREA]
     if existing then deleteArea(existing) end
     local area = addAreaName(AREA)
 
-    setCustomEnvColor(ENV, 245, 108, 39, 255)
-    setMapBackgroundColor(30, 24, 19)   -- the hero terminal's own ground
+    setCustomEnvColor(ENV, 240, 220, 120, 255)
+    setMapBackgroundColor(19, 32, 26)   -- the hero terminal's own ground
 
     -- The map info panel — area, room id, coordinate ranges — is on by default
     -- and, at this size, is the entire widget. Nine rooms need no coordinate
@@ -142,10 +142,10 @@ function D.buildMap()
             -- Each room picks its own mark, beside its exits, for the same
             -- reason it declares those: one place to say what a room is. Drawn
             -- in the map's own ground colour, so it reads as cut out of the
-            -- orange square rather than printed on it.
+            -- yellow square rather than printed on it.
             if rooms[key].symbol then
                 setRoomChar(id, rooms[key].symbol)
-                setRoomCharColor(id, 30, 24, 19)
+                setRoomCharColor(id, 19, 32, 26)
             end
         end
     end
@@ -197,14 +197,14 @@ setBorderTop(BAR_H)
 --
 -- The icon is a Geyser label, and labels are overlays rather than windows —
 -- the one thing that floats at every width.
-local ICON = { open = '#f56c27', shut = '#9c8f7c' }
+local ICON = { open = '#f0dc78', shut = '#81a088' }
 
 -- The exits, as text rather than as controls: the console already prints them
 -- as links, but that line scrolls away with the room it belongs to, and on the
 -- bar they stay where they can always be reached. Same colour as the console's
 -- exits so the two read as one thing, and no border or fill — a row of buttons
 -- across the top of a hero is louder than the thing it is pointing at.
-local EXIT_COLOUR = '#82c0c7'
+local EXIT_COLOUR = '#9fdc8a'
 -- The bar's text metrics. A label cannot be asked how wide its text came out,
 -- so the row after the name is placed by counting characters: ui-monospace at
 -- 11px advances about 6.6px, and everything on the left of the bar is set in
@@ -239,7 +239,7 @@ end
 local function pipeCss()
     return [[
         background-color: rgba(0,0,0,0);
-        color: #6b6053;
+        color: #4f6a58;
         font-family: ui-monospace, monospace;
         font-size: 11px;
     ]]
@@ -247,7 +247,7 @@ end
 
 local function iconCss(open)
     return string.format([[
-        background-color: rgba(43,35,27,0.92);
+        background-color: rgba(26,42,33,0.92);
         border: 1px solid %s;
         border-radius: 4px;
         color: %s;
@@ -255,7 +255,7 @@ local function iconCss(open)
         font-size: 9px;
         letter-spacing: 0.08em;
         text-align: center;
-    ]], open and ICON.open or '#3a2f24', open and ICON.open or ICON.shut)
+    ]], open and ICON.open or '#2b3d31', open and ICON.open or ICON.shut)
 end
 
 local function mapSize()
@@ -309,8 +309,8 @@ function D.chrome()
         name = 'demoBar', x = 0, y = 0, width = '100%', height = BAR_H .. 'px',
     })
     D.bar:setStyleSheet([[
-        background-color: #2b231b;
-        border-bottom: 1px solid #3a2f24;
+        background-color: #1a2a21;
+        border-bottom: 1px solid #2b3d31;
     ]])
 
     D.name = Geyser.Label:new({
@@ -319,7 +319,7 @@ function D.chrome()
     })
     D.name:setStyleSheet([[
         background-color: rgba(0,0,0,0);
-        color: #9c8f7c;
+        color: #81a088;
         font-family: ui-monospace, monospace;
         font-size: 11px;
     ]])

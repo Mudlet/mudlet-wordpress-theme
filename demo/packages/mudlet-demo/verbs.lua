@@ -218,7 +218,7 @@ end
 -- downloads tray because somebody typed a word at a demo is not a thing to do
 -- to a visitor: a `heavy` thing hands over the link and lets them decide.
 --
--- The orange button is that rule the other way up. It is labelled DOWNLOAD
+-- The green button is that rule the other way up. It is labelled DOWNLOAD
 -- MUDLET and pressing it is the visitor asking for precisely that, so it
 -- carries its own `grab` and starts the real download.
 function D.take(noun)
@@ -280,7 +280,7 @@ function D.help()
     -- sample has to be closed with </u> as well as opened, because everything
     -- in one say() is a single decho and the underline would otherwise run to
     -- the end of the line.
-    say(C.dim, 'Underlined words are clickable. ', C.room .. U, 'Orange ones',
+    say(C.dim, 'Underlined words are clickable. ', C.room .. U, 'Yellow ones',
         '</u>' .. C.dim, ' open the real mudlet.org.')
 end
 
@@ -345,7 +345,7 @@ function D.input(raw)
         D.look(rest)
     elseif verb == 'take' or verb == 'get' or verb == 'press' or verb == 'push'
         or verb == 'open' or verb == 'click' or verb == 'download' then
-        -- 'download' on its own is the front page's big orange button, wherever
+        -- 'download' on its own is the front page's big green button, wherever
         -- the visitor happens to be standing.
         if rest == '' and verb == 'download' then
             press(true)

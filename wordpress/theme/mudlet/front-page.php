@@ -30,6 +30,10 @@ get_header();
 <div class="page page--home">
 	<?php
 	get_template_part( 'template-parts/home/hero' );
+	?>
+	<div class="walk">
+		<canvas id="way" aria-hidden="true"></canvas>
+	<?php
 	get_template_part( 'template-parts/home/showcase' );
 	get_template_part( 'template-parts/home/about' );
 	get_template_part( 'template-parts/home/games' );
@@ -46,6 +50,7 @@ get_header();
 
 	get_template_part( 'template-parts/home/hopin' );
 	?>
+	</div>
 </div>
 
 <?php

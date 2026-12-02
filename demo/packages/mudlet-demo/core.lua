@@ -5,12 +5,12 @@
 -- share, and the numbers-into-words the prose is written in.
 
 local C = {
-    room = '<245,108,39>',
-    desc = '<156,143,124>',
-    exit = '<130,192,199>',
-    sys  = '<138,154,91>',
-    text = '<232,220,198>',
-    dim  = '<124,112,98>',
+    room = '<240,220,120>',
+    desc = '<147,179,154>',
+    exit = '<159,220,138>',
+    sys  = '<129,160,136>',
+    text = '<211,233,204>',
+    dim  = '<107,133,113>',
     -- The sage is the only thing in this world that talks, and what they say is
     -- quoted from Mudlet's own About box — so it gets a colour of its own
     -- rather than borrowing the narration's.
@@ -18,7 +18,7 @@ local C = {
 }
 
 -- Two kinds of clickable, one rule the visitor can learn in one glance:
--- underlined means clickable, orange means it leaves the site. Commands that
+-- underlined means clickable, yellow means it leaves the site. Commands that
 -- stay in the world keep the colour of the line they sit in.
 local U = '<u>'
 

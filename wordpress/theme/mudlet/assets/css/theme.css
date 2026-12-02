@@ -6,13 +6,17 @@
    WordPress is drawing the page - it is a companion, not an override layer, so
    a rule about how the site looks belongs here. */
 
-:root{ color-scheme:light; --orange:#dc4c00; --ember:#f56c27; --rust:#b83d00; --cream:#f1e6c8; --teal:#82c0c7; }
+:root{ color-scheme:light; --orange:#24451c; --ember:#fff6af; --rust:#1c3016; --cream:#fdf1da; --teal:#82c0c7; }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0; background:#fffdf8}
+/* 17px: Alegreya Sans sets about a size smaller than the face it replaced, and
+   every rem on the site was measured against that one. The background is the
+   canvas past either end of the page: sky above, the footer's soil below a
+   page too short to fill the window. */
+html{-webkit-text-size-adjust:100%; font-size:106.25%; background:linear-gradient(#b3f8ff 50%,#5d5546 50%) fixed}
+body{margin:0; background:#b3f8ff}
 
-:root[data-theme="dark"]{color-scheme:dark}
-:root[data-theme="dark"] body{background:#17130e}
+:root[data-theme="dark"]{color-scheme:dark; background:linear-gradient(#0e1f33 50%,#17140f 50%) fixed}
+:root[data-theme="dark"] body{background:#0e1f33}
 img{max-width:100%; display:block}
 /* The line above is an author rule, so it outranks the UA sheet's
    [hidden]{display:none} and leaves a hidden <img> on the page taking up its
@@ -20,28 +24,43 @@ img{max-width:100%; display:block}
    rule forgot. */
 img[hidden]{display:none}
 button{font:inherit; color:inherit}
-/* --orange, not --ember: ember on cream is 2.93:1, under the 3:1 a focus
-   indicator needs (WCAG 1.4.11). Inside #site --orange is #c44400 in light
-   (4.95:1) and ember itself in dark, where it clears 6:1. */
-:focus-visible{outline:2px solid var(--orange); outline-offset:2px; border-radius:3px}
+/* 3px of --orange, the moss in day and the path's gold at night: both clear
+   the 3:1 a focus indicator needs on the sky and meadow. The soil and the
+   terminals stay dark in daylight, so they take the gold in both themes. */
+:focus-visible{outline:3px solid var(--orange); outline-offset:3px; border-radius:3px}
+#site .foot :focus-visible, #site .pl-dl :focus-visible, #site .chlog :focus-visible,
+#site .heroterm :focus-visible, #site .lostterm :focus-visible{outline-color:#f0dc78}
 
 /* ═══════════════════════════════════════════════════════════════
-   MUDLET — direction B, refined
+   MUDLET — the arch
+   The logo's world: a sandstone arch on a sky, a meadow under it, and the
+   logo's yellow path. The scene tokens (--sky … --soil) paint the front
+   page's world and the horizon every other page opens on; the semantic
+   tokens under them are what the rest of the stylesheet has always read.
    ═══════════════════════════════════════════════════════════════ */
 #site{
-  --bg:#fffdf8; --band:#faf3e4; --ink:#211d17; --dim:#6f6656; --line:#e9dfc8;
-  --ink-d:#17130e; --ink-d2:#211b14; --line-d:#362c21; --on-d:#e8dcc6; --on-d-dim:#9c8f7c;
-  /* accent — the brand orange retuned for contrast. #dc4c00 gives white text
-     only 4.14:1 (needs 4.5) and 3.74:1 as link text on cream, which is why it
-     read as muddy; #c44400 clears both. */
-  --orange:#c44400; --rust:#a83800; --mark:#c44400;
-  --link:#a83800; --hl:#c44400; --accent2:#c44400;
-  --glow:rgba(196,68,0,.45);
-  background:var(--bg); color:var(--ink); font-size:1rem; line-height:1.62;
+  --sky:#b3f8ff; --sky-mid:#cbfaff; --sky-low:#e8fcff;
+  --meadow:#a8e675; --meadow-near:#97de59; --meadow-far:#b4eb85;
+  --hill-far-a:#aee6be; --hill-far-b:#78cb7b; --hill-mid-a:#cbf0a8; --hill-mid-b:#9ce462;
+  --hill-near-a:#a5e771; --hill-near-b:#97de59;
+  --path:#fff6af; --path-shade:#f3cf48; --eyebrow:#3e5a26;
+  --stone:#f8e2ba; --stone-lit:#fdf1da; --stone-shade:#e3c897; --stone-edge:#a6926e;
+  --stone-in:rgba(93,85,70,.32); --stone-hi:rgba(255,250,236,.75); --stone-drop:rgba(60,52,36,.22);
+  --carve:#664c26; --moss:#24451c; --ink-soft:#3e5634;
+  --soil:#5d5546; --soil-ink:#f8e2ba; --soil-soft:#e2d3b2; --soil-line:#786e5c;
+  --arch-filter:none;
+  --slab-ink:#1c3016;
+
+  --bg:#fbfdf4; --band:#eef7e1; --ink:#1c3016; --dim:#46593c; --line:#dcd0ad;
+  --ink-d:var(--soil); --ink-d2:#675e4e; --line-d:var(--soil-line); --on-d:var(--soil-ink); --on-d-dim:var(--soil-soft);
+  --orange:#24451c; --rust:#1c3016; --mark:#8a6a3a;
+  --link:#2c6a1c; --hl:#24451c; --accent2:#4d7a2e;
+  --glow:rgba(36,69,28,.35);
+  background:var(--bg); color:var(--ink); font-size:1.04rem; line-height:1.58;
   -webkit-font-smoothing:antialiased;
   /* surfaces, so the whole page can be repainted from one block */
-  --card:#ffffff; --hover:rgba(255,255,255,.6); --topbg:rgba(255,253,248,.93);
-  --on-accent:#ffffff; --sh:60,40,10;
+  --card:#fffdf6; --hover:rgba(255,255,255,.6); --topbg:rgba(214,251,255,.92);
+  --on-accent:#fff6af; --sh:60,52,36;
   /* One vertical rhythm for every band on the page. It used to be typed into
      nine rules in three barely-different clamps — 7vw here, 6vw there, a 4rem
      cap on one and 4.5rem on the next — differences nobody could see and
@@ -51,48 +70,68 @@ button{font:inherit; color:inherit}
   --secpad:clamp(1.5rem,3.5vw,2.25rem);
 }
 
-/* ── DARK ─────────────────────────────────────────────────────────
-   Warm, not neutral: the same parchment hues turned down rather than
-   a grey theme wearing an orange hat. Ratios against --card #241d15
-   are body 12.74:1, dim 5.61:1, accent 5.59:1. The accent inverts —
-   #f56c27 is too bright to carry white text (2.98:1), so the button
-   takes dark text on bright orange instead (6.21:1).
-   --ink-d/--ink-d2 drive the "hop in" band and footer, which were the
-   dark slab in a light page; here they become the raised one, so they
-   are lifted ABOVE --bg rather than sunk below it. */
+/* ── NIGHT ────────────────────────────────────────────────────────
+   The same world after dark rather than a grey page: a blue sky, moonlit
+   stone, a meadow gone to deep green, and the path still the brightest
+   thing on it. The accent inverts with it - the moss button becomes the
+   path's gold with dark text on it - and the footer's soil sinks below
+   --bg instead of sitting on it. */
 :root[data-theme="dark"] #site{
-  --bg:#17130e; --band:#1e1811; --card:#241d15;
-  --ink:#ece0c9; --dim:#a2947e; --line:#332a1e;
-  --ink-d:#221b13; --ink-d2:#2b2318; --line-d:#3a2f22; --on-d:#ece0c9; --on-d-dim:#a2947e;
-  --orange:#f56c27; --rust:#ff8a4d; --mark:#f56c27;
-  --link:#f56c27; --hl:#f56c27; --accent2:#f56c27;
-  --on-accent:#17130e;
-  --glow:rgba(245,108,39,.3);
-  --hover:rgba(255,255,255,.05); --topbg:rgba(23,19,14,.93);
+  --sky:#0e1f33; --sky-mid:#132a43; --sky-low:#1b3753;
+  --meadow:#1f3c1d; --meadow-near:#1b3519; --meadow-far:#244522;
+  --hill-far-a:#24423a; --hill-far-b:#1d3a29; --hill-mid-a:#2b4a26; --hill-mid-b:#223f1e;
+  --hill-near-a:#24441f; --hill-near-b:#1b3519;
+  --path:#5a5228; --path-shade:#2e2a12; --eyebrow:#c4d79a;
+  --stone:#5e5444; --stone-lit:#6b604e; --stone-shade:#423a2e; --stone-edge:#2b251c;
+  --stone-in:rgba(0,0,0,.35); --stone-hi:rgba(255,246,220,.18); --stone-drop:rgba(0,0,0,.45);
+  --carve:#e2c98f; --moss:#f0dc78; --ink-soft:#bfcfb2;
+  --soil:#17140f; --soil-ink:#e6d6b4; --soil-soft:#b3a283; --soil-line:#3a3328;
+  --arch-filter:brightness(.6) saturate(.7) hue-rotate(-8deg);
+  --slab-ink:#f1e7cf;
+
+  --bg:#111a15; --band:#16221b; --card:#1b271f;
+  --ink:#e7f0dc; --dim:#a9b99d; --line:#2f3e33;
+  --ink-d:var(--soil); --ink-d2:#211d16; --line-d:var(--soil-line); --on-d:var(--soil-ink); --on-d-dim:var(--soil-soft);
+  --orange:#f0dc78; --rust:#fff0a0; --mark:#d9bd7c;
+  --link:#e8d36a; --hl:#f0dc78; --accent2:#c9b860;
+  --on-accent:#14200f;
+  --glow:rgba(240,220,120,.25);
+  --hover:rgba(255,255,255,.05); --topbg:rgba(14,31,51,.9);
   --sh:0,0,0;
+  --cream:#efe3c5; --ember:#f0dc78;
 }
-/* game logos are drawn for a light ground, so their tile keeps the
-   cream in both themes rather than swallowing half the artwork */
-/* type: locked to Plex Mono headings + Figtree body */
-#site{ --display:'IBM Plex Mono',ui-monospace,monospace; --body:'Figtree',system-ui,sans-serif;
-  --dw:600; --dls:-.028em; --dlh:1.14 }
+/* type: Forum carved into the headings, Alegreya Sans to read, Ubuntu Mono
+   wherever the site is talking like a terminal. --display stays the mono
+   for the small labels that have always used it; headings read --carve. */
+#site{ --carve-face:'Forum','Palatino Linotype',Palatino,Georgia,serif;
+  --body:'Alegreya Sans','Gill Sans','Segoe UI',Candara,sans-serif;
+  --mono:'Ubuntu Mono','DejaVu Sans Mono',Menlo,Consolas,monospace;
+  --display:var(--mono); --dw:400; --dls:0; --dlh:1.1 }
+/* A dressed stone: the one raised surface of the world, shared by the arch's
+   buttons, the menus that drop out of the bar and every tile set on the path.
+   Declared here rather than beside the scene tokens so that it resolves
+   against whichever --stone the theme block above it set. */
+#site{ --slab:linear-gradient(155deg,var(--stone) 0%,var(--stone-shade) 100%);
+  --slab-lit:linear-gradient(155deg,var(--stone-lit),var(--stone));
+  --slab-sh:inset -3px -4px 7px var(--stone-in), inset 2px 2px 3px var(--stone-hi), 0 3px 7px var(--stone-drop) }
 
 #site{font-family:var(--body)}
-#site h1,#site h2,#site h3{margin:0; font-family:var(--display);
+#site h1,#site h2,#site h3{margin:0; font-family:var(--carve-face);
   font-weight:var(--dw); letter-spacing:var(--dls); line-height:var(--dlh)}
 #site p{margin:0}
 #site a{color:inherit}
 #site .w{max-width:74rem; margin-inline:auto; padding-inline:clamp(1.1rem,4vw,2rem)}
 
 /* the > mark, carried through as a brand device */
-#site .mk{color:var(--mark); font-family:'IBM Plex Mono',ui-monospace,monospace; font-weight:600}
+#site .mk{color:var(--mark); font-family:var(--mono); font-weight:600}
 
 #site .top{position:sticky; top:0; z-index:80; background:var(--topbg);
-  backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
-#site .top .w{display:flex; align-items:center; gap:1rem; height:3.7rem}
-#site .logo{display:flex; align-items:center; gap:.5rem; font-family:var(--display);
-  font-weight:var(--dw); font-size:1.1rem; letter-spacing:-.035em; text-decoration:none}
-#site .logo img{width:1.7rem; height:1.7rem}
+  backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--sh),.14)}
+#site .top .w{display:flex; align-items:center; gap:1rem; height:3.9rem}
+#site .logo{display:flex; align-items:center; gap:.45rem; font-family:var(--carve-face);
+  font-size:1.5rem; line-height:1; text-decoration:none; color:var(--ink)}
+#site .logo .mk{font-size:1.05rem; color:var(--ink-soft); font-weight:400}
+#site .logo img{width:2.1rem; height:2.1rem}
 /* Places to read; Download is not among them, because the button already is
    the download. Two controls pointing at /download/ half a centimetre apart
    read as one control drawn twice. */
@@ -102,9 +141,9 @@ button{font:inherit; color:inherit}
    .w and everything below is the layout it always was. */
 #site .menu{display:contents}
 #site .topnav{margin-left:auto; display:flex; gap:.25rem; align-items:center}
-#site .topnav a{font-size:.9rem; font-weight:500; text-decoration:none; color:var(--dim);
-  padding:.4rem .65rem; border-radius:7px}
-#site .topnav a:hover{color:var(--ink); background:var(--band)}
+#site .topnav a{font-size:.98rem; font-weight:500; text-decoration:none; color:var(--ink);
+  padding:.4rem .6rem; border-radius:7px}
+#site .topnav a:hover{color:var(--ink); background:var(--hover)}
 /* A nav item with children. The button is the anchor above with a caret
    bolted on - same size, same padding, same states - because it sits in the
    same row and any difference between them would read as a mistake. The panel
@@ -113,13 +152,15 @@ button{font:inherit; color:inherit}
    walk off the end of a narrow window. */
 #site .nav__grp{position:relative; display:flex}
 #site .nav__top{display:flex; align-items:center; gap:.3rem; font-family:inherit;
-  font-size:.9rem; font-weight:500; color:var(--dim); background:transparent;
-  border:0; padding:.4rem .65rem; border-radius:7px; cursor:pointer}
-#site .nav__top:hover,#site .nav__top[aria-expanded="true"]{color:var(--ink); background:var(--band)}
+  font-size:.98rem; font-weight:500; color:var(--ink); background:transparent;
+  border:0; padding:.4rem .6rem; border-radius:7px; cursor:pointer}
+#site .nav__top:hover,#site .nav__top[aria-expanded="true"]{color:var(--ink); background:var(--hover)}
 #site .nav__top .crt{width:.7rem; height:.7rem; opacity:.7}
 #site .nav__sub{position:absolute; left:0; top:calc(100% + .5rem); z-index:5;
-  margin:0; padding:.3rem; list-style:none; min-width:11rem; background:var(--card);
-  border:1px solid var(--line); border-radius:10px; box-shadow:0 18px 34px -18px rgba(var(--sh),.5)}
+  margin:0; padding:.35rem; list-style:none; min-width:11rem; background:var(--slab);
+  border:1.5px solid var(--stone-edge); border-radius:8px; box-shadow:var(--slab-sh)}
+#site .nav__sub a{color:var(--slab-ink)}
+#site .nav__sub a:hover{background:var(--slab-lit)}
 #site .nav__sub[hidden]{display:none}
 /* the rest of the row is .topnav a already; these two are what a panel adds */
 #site .nav__sub a{display:block; white-space:nowrap}
@@ -312,11 +353,12 @@ button{font:inherit; color:inherit}
 @media (max-width:46rem){ #site .lang{display:none} }
 
 #site .btn{display:inline-flex; align-items:center; gap:.5rem; background:var(--orange); color:var(--on-accent);
-  text-decoration:none; font-weight:600; padding:.62rem 1.15rem; border-radius:999px; border:0; cursor:pointer}
+  text-decoration:none; font-weight:700; padding:.62rem 1.15rem; border-radius:8px; border:0; cursor:pointer}
 #site .btn:hover{background:var(--rust)}
-#site .btn--xl{font-size:1.05rem; padding:.9rem 1.8rem; box-shadow:0 14px 30px -14px var(--glow)}
-#site .btn--ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
-#site .btn--ghost:hover{background:var(--band)}
+#site .btn--xl{font-size:1.08rem; padding:.85rem 1.5rem}
+#site .btn--ghost{background:var(--slab); color:var(--slab-ink); border:1.5px solid var(--stone-edge);
+  box-shadow:var(--slab-sh)}
+#site .btn--ghost:hover{background:var(--slab-lit)}
 /* Sized off the label rather than in rem, so the glyph tracks whatever the
    button's font-size is - the compact header variant included. */
 #site .btn svg{width:1em; height:1em; flex:none}
@@ -376,67 +418,82 @@ button{font:inherit; color:inherit}
   #site .util .btn{margin-left:auto; font-size:.9rem; padding:.5rem 1.1rem}
 }
 
-/* — hero — */
-#site .hero{padding-block:var(--secpad); margin: 20px;}
-#site .hero .w{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
-  gap:clamp(2rem,5vw,4rem); align-items:center}
-@media (max-width:60rem){ #site .hero .w{grid-template-columns:1fr} }
-#site .hero h1{font-size:clamp(1.8rem,4vw,2.75rem); margin-bottom:1.1rem}
+/* — the horizon: a strip of the front page's sky and hills under the header
+   of every other page, so the inner pages stand in the same world — */
+#site .horizon{height:clamp(56px,7vw,96px); background:linear-gradient(180deg,var(--sky) 0%,var(--sky-low) 100%)}
+#site .horizon svg{display:block; width:100%; height:100%}
+#site .horizon__far{fill:var(--hill-far-b); opacity:.7}
+#site .horizon__mid{fill:var(--hill-mid-b)}
+#site .horizon__near{fill:var(--bg)}
+
+/* — hero: the arch, the sky inside it, and the terminal on its plinth — */
+/* --H is the arch's own size; every vertical in the hero is a fraction of it
+   so the copy stays inside the opening at any width. No z-index on .hero,
+   .ground or .plinthed: they are ancestors of #term, and a stacking context
+   there would trap the expanded panel under the scrim. */
+#site .hero{--H:clamp(1180px,104vw,1560px); position:relative; overflow:hidden; min-height:var(--H);
+  background:linear-gradient(180deg,var(--sky) 0%,var(--sky-mid) 30%,var(--sky-low) 57%)}
+#site .hero__arch{position:absolute; top:0; left:50%; width:var(--H); height:var(--H); max-width:none;
+  translate:-50% 0; z-index:4; pointer-events:none; filter:var(--arch-filter)}
+#site .sky{position:relative; z-index:3; text-align:center; height:calc(var(--H)*.57);
+  padding-top:calc(var(--H)*.285)}
+#site .sky .in{max-width:calc(var(--H)*.40 + 32px); margin:0 auto; padding-inline:1rem}
+#site .hero h1{position:relative; isolation:isolate; font-size:clamp(2.3rem,calc(var(--H)*.036),3.5rem);
+  line-height:1.04; margin:0 0 1.2rem; text-wrap:balance; color:var(--ink)}
 /* nowrap so "pure-text" never breaks across lines at its hyphen */
-#site .hero h1 em{font-style:normal; color:var(--hl); white-space:nowrap}
-#site .hero .lead{font-size:1.08rem; color:var(--dim); margin-bottom:1.9rem; max-width:40ch}
-#site .cta{display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem}
-#site .plat{font-size:.85rem; color:var(--dim)}
-#site .plat a{color:var(--link); text-decoration:none; font-weight:500}
-/* A session rather than a screenshot. Its palette is fixed rather than
-   themed: a terminal is dark in a light page and dark in a dark one. */
-/* align-self overrides the row's align-items:center so the terminal fills the
-   row instead of floating in the middle of it. The copy column to its left
-   already sets that row's height, so this costs no layout at all — it hands
-   the session the ~30px of dead gap that was sitting above and below it.
-   The negative margin then lets it bleed a little way into the section's own
-   padding: a third of it at most, so the hero keeps its breathing room and
-   the section's height never moves (the copy column still sizes the row).
-   Together that is about five more lines of world. Reset below the
-   single-column breakpoint, where the padding is the only thing separating
-   the terminal from the copy above it. */
-/* `.heroterm__hold` is the stand-in the expand handler leaves in the grid
-   while the panel is pinned over the page — see theme.js. It is listed with
-   the panel everywhere the panel's own place in the row is described, so the
-   two cannot drift: a stand-in that did not carry these margins would hold
-   open a row a little taller than the one it replaced. */
-#site .heroterm, #site .heroterm__hold{display:flex; align-self:stretch;
-  margin-block:calc(-1 * clamp(.75rem, 2vw, 1.75rem))}
-@media (max-width:60rem){ #site .heroterm, #site .heroterm__hold{margin-block:0} }
-/* The terminal's palette, shared with the 404's room so the two are one
-   terminal rather than two that agree today. */
-#site .heroterm, #site .lostterm{--t-bg:#1e1813; --t-bar:#2b231b; --t-line:#3a2f24; --t-fg:#e8dcc6;
-  --t-dim:#9c8f7c; --t-hot:#f56c27; --t-cool:#82c0c7; --t-sys:#8a9a5b}
-#site .heroterm{flex-direction:column; min-height:23rem;
-  background:var(--t-bg); border:1px solid var(--t-line); border-radius:10px; overflow:hidden;
-  font-family:var(--display); font-size:.78rem; line-height:1.8; color:var(--t-fg);
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-/* The phone runs the real client too, and the 23rem above is a peephole there:
-   it is a whole-screen layout folded into a third of one. Give the panel most
-   of the screen instead - `svh`, not `vh`, so the box is the one that survives
-   the URL bar sliding back down rather than the one that only exists while it
-   is hidden. Still a min-height: the panel is free to be taller where there is
-   room. Below rather than above the rule it overrides, because a media query
-   adds no specificity — up there the 23rem simply won. */
+#site .hero h1 em{font-style:normal; position:relative; white-space:nowrap; padding:0 .12em; color:var(--ink)}
+#site .hero h1 em::before{content:""; position:absolute; inset:.2em -.06em .02em; z-index:-1;
+  background:var(--path); border-radius:.3em; box-shadow:0 .06em .12em var(--path-shade)}
+#site .hero .lead{font-size:1.22rem; color:var(--ink-soft); max-width:34rem; margin:0 auto 1.6rem}
+#site .cta{display:flex; gap:.8rem; align-items:center; justify-content:center; flex-wrap:wrap; margin-bottom:1rem}
+#site .plat{font-size:.95rem; color:var(--ink-soft); margin:0}
+#site .plat a{color:var(--moss); text-decoration:underline; text-underline-offset:3px; font-weight:700}
+#site .ground{position:relative; min-height:calc(var(--H)*.43);
+  padding:calc(var(--H)*.06) 1rem 3rem}
+#site .hills{position:absolute; inset:0; width:100%; height:100%; z-index:1}
+#site .hl-d0{stop-color:var(--hill-far-a)} #site .hl-d1{stop-color:var(--hill-far-b)}
+#site .hl-b0{stop-color:var(--hill-mid-a)} #site .hl-b1{stop-color:var(--hill-mid-b)}
+#site .hl-f0{stop-color:var(--hill-near-a)} #site .hl-f1{stop-color:var(--hill-near-b)}
+#site .plinthed{position:relative; max-width:min(660px,calc(var(--H)*.44)); margin:0 auto}
+#site .plinth{position:relative; z-index:3; width:74%; height:42px; margin:14px auto 0;
+  background:var(--slab); border:1.5px solid var(--stone-edge); border-radius:8px; box-shadow:var(--slab-sh)}
+@media (max-width:760px){
+  #site .hero{--H:260vw; min-height:0}
+  #site .sky{height:auto; padding-top:calc(var(--H)*.25); padding-bottom:1rem}
+  #site .sky .in{max-width:none}
+  #site .hero h1{font-size:2.5rem}
+  #site .ground{padding-top:4.5rem; padding-bottom:2.5rem}
+  #site .plinthed{max-width:none}
+}
+
+/* The terminal's palette is fixed rather than themed - a console is dark on a
+   light page and on a dark one - and shared with the 404's room so the two
+   are one terminal. The live client (demo/src/main.tsx) carries the same
+   values, so the swap from poster to client is not a colour change. */
+#site .heroterm, #site .lostterm{--t-bg:#13201a; --t-bar:#1a2a21; --t-line:#2b3d31; --t-fg:#d3e9cc;
+  --t-dim:#81a088; --t-hot:#f0dc78; --t-cool:#9fdc8a; --t-sys:#81a088; --t-in:#0f1a14}
+#site .heroterm__hold{display:block; margin-bottom:0}
+#site .heroterm{position:relative; z-index:3; display:flex; flex-direction:column; min-height:23rem;
+  background:var(--t-bg); border:7px solid var(--stone); outline:1.5px solid var(--stone-edge);
+  border-radius:6px; overflow:hidden; text-align:left;
+  font-family:var(--mono); font-size:14px; line-height:1.6; color:var(--t-fg);
+  box-shadow:0 0 0 8.5px var(--stone-shade), 0 6px 14px rgba(60,52,36,.3)}
+/* On a phone the real client needs most of the screen; svh so the box is the
+   one that survives the URL bar sliding back. Below the rule it overrides
+   because a media query adds no specificity. */
 @media (max-width:60rem){ #site .heroterm{min-height:min(34rem, 68svh)} }
-#site .term__bar{display:flex; align-items:center; gap:.5ch; padding:.5rem .8rem;
-  background:var(--t-bar); border-bottom:1px solid var(--t-line); font-size:.68rem; color:var(--t-dim)}
-#site .term__dot{width:.5rem; height:.5rem; border-radius:50%; background:var(--t-line)}
-#site .term__dot:first-child{background:#b83d00}
-#site .term__name{margin-left:.7ch; letter-spacing:.02em}
+#site .term__bar{display:flex; align-items:center; gap:.5ch; padding:.45rem .8rem;
+  background:var(--t-bg); border-bottom:1px solid var(--t-line); font-size:13px; color:var(--t-dim)}
+#site .term__dot{display:none}
+#site .term__name{letter-spacing:.02em}
 
 /* Expand. Three hundred and forty pixels of console is enough to show what the
    demo is and not enough to sit and play in, so the title bar carries the one
    control that fixes that. */
 #site .vh{position:absolute; width:1px; height:1px; margin:-1px; padding:0;
   overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
-#site .term__grow{margin-left:auto; display:grid; place-items:center; width:1.4rem;
-  height:1.4rem; padding:0; border:0; border-radius:4px; background:transparent;
+#site .term__grow{margin-left:auto; display:grid; place-items:center; width:1.6rem;
+  height:1.6rem; padding:0; border:1px solid #3a5040; border-radius:4px; background:transparent;
   color:var(--t-dim); cursor:pointer; transition:color .12s, background .12s}
 #site .term__grow svg{width:.85rem; height:.85rem}
 #site .term__grow:hover{color:var(--t-fg); background:rgba(255,255,255,.06)}
@@ -449,7 +506,7 @@ button{font:inherit; color:inherit}
    the iframe, and reloading this one would throw away the session. */
 /* Above the sticky header, which sits at 80. */
 #site .heroterm.is-wide{position:fixed; inset:8vh 10vw; width:auto; height:auto;
-  margin:0; z-index:201; box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}
+  margin:0; z-index:201; box-shadow:0 0 0 8.5px var(--stone-shade), 0 40px 90px -30px rgba(0,0,0,.85)}
 /* On a phone that inset is most of the screen. Expanded means expanded there:
    a thin frame so it still reads as a panel over the page, and `svh` again so
    the bottom of the console is not sitting behind the URL bar. */
@@ -462,11 +519,11 @@ button{font:inherit; color:inherit}
    underneath is the fallback where backdrop-filter is unsupported, so it is
    dark enough to stand on its own. */
 #site .termscrim{position:fixed; inset:0; z-index:200; border:0; padding:0;
-  background:rgba(12,9,7,.62);
+  background:rgba(8,16,12,.62);
   -webkit-backdrop-filter:blur(6px) saturate(.9); backdrop-filter:blur(6px) saturate(.9);
   animation:scrimin .22s ease-out}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  #site .termscrim{background:rgba(12,9,7,.82)}
+  #site .termscrim{background:rgba(8,16,12,.82)}
 }
 
 /* The panel travels by transform, never by its box. Animating inset or
@@ -485,14 +542,14 @@ button{font:inherit; color:inherit}
 }
 
 #site .term__stage{position:relative; flex:1; min-height:0}
-#site .term__body{padding:1rem 1.15rem 1.25rem}
+#site .term__body{padding:16px 18px 20px}
 #site .term__body p{margin:0}
 #site .ln--sys{color:var(--t-sys); font-size:.9em; letter-spacing:.04em; text-transform:uppercase}
-#site .ln--room{color:var(--t-hot); font-weight:600}
+#site .ln--room{color:var(--t-hot); font-weight:700}
 #site .ln--desc{color:var(--t-dim)}
 #site .ln--exits{color:var(--t-cool)}
 #site .ln--gap{height:1.2em}
-#site .ln--in{color:#f8f1df}
+#site .ln--in{color:#fff6af}
 #site .ln--in::before{content:"> "; color:var(--t-hot); font-weight:600}
 #site .caret{display:inline-block; width:.6ch; height:1em; background:var(--t-hot);
   translate:0 .18em; margin-left:.3ch; animation:blink 1.15s steps(1,end) infinite}
@@ -541,7 +598,7 @@ button{font:inherit; color:inherit}
    replaced by a different one — they watch one client connect once. Every
    metric here is the embedded console's: 16px/18px padding and the same
    type, so "connecting" sits exactly where the client's first line lands. */
-#site .term__boot{display:none; padding:1rem 1.15rem 0}
+#site .term__boot{display:none; padding:16px 18px 0}
 #site .heroterm.is-booting .term__body{display:none}
 #site .heroterm.is-booting .term__boot{display:block}
 #site .heroterm.is-booting .term__cmd{display:flex}
@@ -572,7 +629,7 @@ button{font:inherit; color:inherit}
   align-items:center; gap:6px; min-height:39px; padding:6px 8px;
   border-top:1px solid var(--t-line)}
 #site .term__cmdbox{flex:1; height:26px; padding:4px 8px; font-size:12px; line-height:16px;
-  border:1px solid var(--t-line); border-radius:6px; background:#221b15;
+  border:1px solid var(--t-line); border-radius:6px; background:var(--t-in);
   color:var(--t-dim); white-space:nowrap; overflow:hidden}
 #site .term__cmdbox::before{content:">"; display:inline-block; width:14px; color:var(--t-hot)}
 /* system-ui, because that is what the client's buttons use — in the page's
@@ -588,9 +645,9 @@ button{font:inherit; color:inherit}
    nothing boots here, so there is no cover and no stage. The output scrolls
    inside a fixed box so the prompt never moves while the visitor types at it. */
 #site .lostterm{display:flex; flex-direction:column; max-width:46rem;
-  background:var(--t-bg); border:1px solid var(--t-line); border-radius:10px; overflow:hidden;
-  font-family:var(--display); font-size:.82rem; line-height:1.8; color:var(--t-fg);
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+  background:var(--t-bg); border:7px solid var(--stone); outline:1.5px solid var(--stone-edge);
+  border-radius:6px; overflow:hidden; font-family:var(--mono); font-size:15px; line-height:1.6;
+  color:var(--t-fg); box-shadow:0 0 0 8.5px var(--stone-shade), 0 6px 14px rgba(60,52,36,.3); margin:9px}
 #site .lostterm__out{height:clamp(14rem, 42svh, 22rem); overflow-y:auto;
   padding:1rem 1.15rem; overscroll-behavior:contain}
 #site .lostterm__out p{margin:0}
@@ -604,7 +661,7 @@ button{font:inherit; color:inherit}
   border-top:1px solid var(--t-line)}
 #site .lostterm__mark{color:var(--t-hot); font-weight:600; padding-left:4px}
 #site .lostterm__cmd input{flex:1; min-width:0; height:30px; padding:4px 8px;
-  font:inherit; font-size:13px; color:var(--t-fg); background:#221b15;
+  font:inherit; font-size:14px; color:var(--t-fg); background:var(--t-in);
   border:1px solid var(--t-line); border-radius:6px}
 #site .lostterm__cmd input::placeholder{color:var(--t-dim)}
 #site .lostterm__cmd input:focus-visible{outline:2px solid var(--t-hot); outline-offset:1px}
@@ -614,29 +671,34 @@ button{font:inherit; color:inherit}
 #site .lostterm__cmd button:hover{background:rgba(255,255,255,.06)}
 #site .lostterm__cmd button:focus-visible{outline:2px solid var(--t-hot); outline-offset:1px}
 
-/* — section heading, with the > mark — */
+/* — section heading: a carved eyebrow over a Forum title — */
 #site .head{margin-bottom:2.25rem}
-#site .head .eyebrow{display:flex; align-items:baseline; gap:.55ch;
-  font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.78rem; letter-spacing:.02em;
-  color:var(--dim); padding-bottom:.65rem; border-bottom:1px solid var(--line); margin-bottom:1.25rem}
-#site .head .eyebrow::before{content:'>'; color:var(--mark); font-weight:600}
-#site .head .eyebrow span{margin-left:auto; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase}
-/* the one eyebrow whose right-hand note is a link (the screenshots row) */
-#site .head .eyebrow span a{color:var(--link); text-decoration:none}
-#site .head .eyebrow span a:hover{text-decoration:underline}
-#site .head h2{font-size:clamp(1.55rem,3.4vw,2.1rem); margin-bottom:.5rem}
-#site .head .sub{color:var(--dim); max-width:52ch}
-/* a head with no .sub under it would otherwise carry h2's bottom margin
-   on top of .head's own, breaking the rhythm the other sections keep */
-#site .head h2:last-child{margin-bottom:0}
-/* and the same for a head that is nothing but its eyebrow, which is what the
-   showcase is now - otherwise the eyebrow's rule and .head's own margin stack
-   into half a screen of nothing before the cards */
-#site .head .eyebrow:last-child{margin-bottom:0}
-/* The screenshots row opens with a second .head, and .head carries no top
-   margin - it is normally the first thing in a section. Butted straight up
-   against the cards it read as their caption rather than as a new run. */
-#site .showcase .cards + .head{margin-top:clamp(1.75rem,3.5vw,2.5rem)}
+#site .head .eyebrow{display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;
+  font-family:var(--carve-face); font-weight:400; font-size:clamp(1rem,1.6vw,1.15rem);
+  letter-spacing:.2em; text-transform:uppercase; color:var(--eyebrow); margin-bottom:.6rem}
+/* the note beside it is the body face, so it reads as an aside, not a second title */
+#site .head .eyebrow span{font-family:var(--body); font-size:.95rem; font-weight:700;
+  letter-spacing:0; text-transform:none; color:var(--moss)}
+#site .head .eyebrow span a{color:var(--moss); text-decoration:none}
+#site .head .eyebrow span a:hover{text-decoration:underline; text-underline-offset:3px}
+#site .head h2{font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.08; margin-bottom:.6rem; text-wrap:balance}
+#site .head .sub{color:var(--ink-soft); max-width:52ch}
+#site .head h2:last-child, #site .head .eyebrow:last-child{margin-bottom:0}
+#site .showcase .cards + .head{margin-top:clamp(2.5rem,5vw,4rem)}
+
+/* — the walk: the logo's yellow path winding down the front page —
+   #way is drawn by theme.js through every [data-x] anchor in here, from the
+   plinth under the hero's terminal to the clearing (#fork) the last section
+   stands in. Sections sit above it and the path runs behind them. */
+#site .walk{position:relative; padding-block:4rem 9rem;
+  background:linear-gradient(180deg,var(--meadow-near) 0,var(--meadow) 900px,var(--meadow-far) 100%)}
+#site #way{position:absolute; left:0; top:0; width:100%; height:100%; z-index:2; pointer-events:none}
+#site .walk > section{position:relative; z-index:3; padding-block:3.2rem; background:none; border:0}
+@media (max-width:760px){
+  #site .walk{padding-top:7rem}
+  /* the path runs down the right edge on a phone; keep the copy off it */
+  #site .walk > section > .w{padding-right:calc(clamp(1.1rem,4vw,2rem) + 44px)}
+}
 
 /* — signature: six cards, then three screenshots —
    This was a tab switcher that gave every claim the same 16:9 image slot, and
@@ -646,26 +708,31 @@ button{font:inherit; color:inherit}
    a small figure of its own, drawn in inc/front-art.php, and the real
    screenshots are the thumbnail row underneath - small enough that a crop stops
    mattering, which is the whole reason the old panel could not work. */
-#site .showcase{background:var(--band); border-block:1px solid var(--line); padding-block:var(--secpad)}
+#site .showcase{padding-block:var(--secpad)}
 
-#site .cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem}
-@media (max-width:62rem){ #site .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:40rem){ #site .cards{grid-template-columns:1fr} }
+#site .cards, #site .walk .ncards{display:grid; grid-template-columns:1fr 1fr; column-gap:260px; row-gap:3.2rem; padding-bottom:5rem}
+#site .cards > *, #site .walk .ncards > *{min-width:0; max-width:31rem}
+#site .cards > :nth-child(even), #site .walk .ncards > :nth-child(even){transform:translateY(5.5rem); justify-self:start}
+#site .cards > :nth-child(odd), #site .walk .ncards > :nth-child(odd){justify-self:end}
+@media (max-width:1060px){ #site .cards, #site .walk .ncards{column-gap:180px} }
+@media (max-width:760px){
+  #site .cards, #site .walk .ncards{grid-template-columns:1fr; row-gap:2.6rem; padding-bottom:0}
+  #site .cards > :nth-child(n), #site .walk .ncards > :nth-child(n){justify-self:stretch; transform:none; max-width:none}
+}
 
-#site .card{display:flex; flex-direction:column; gap:.9rem; padding:1.25rem;
-  background:var(--card); border:1px solid var(--line); border-radius:12px}
-#site .card h3{font-size:1.05rem; margin-bottom:.4rem}
-#site .card p{color:var(--dim); font-size:.92rem; line-height:1.6; text-wrap:pretty}
+#site .card{display:flex; flex-direction:column; gap:.55rem}
+#site .card h3{font-size:1.75rem; line-height:1.1; margin-bottom:.45rem}
+#site .card p{color:var(--ink-soft); text-wrap:pretty}
 
 /* One height for every figure, so the six titles sit on the same line whatever
    is drawn above them. */
-#site .cardart{display:flex; align-items:center; gap:.85rem; height:2.75rem}
+#site .cardart{display:flex; align-items:center; gap:.85rem; height:2.4rem}
 
 #site .cardart--platforms{gap:1.05rem}
-#site .cardart__os{width:1.6rem; height:1.6rem; color:var(--ink)}
+#site .cardart__os{width:1.5rem; height:1.5rem; color:var(--moss)}
 
 #site .cardart__bolt{width:1.9rem; height:1.9rem; color:var(--mark)}
-#site .cardart__lua{width:2rem; height:2rem; color:var(--ink)}
+#site .cardart__lua{width:2rem; height:2rem; color:var(--moss)}
 
 /* Three windows offset behind each other, the front one in the accent. */
 #site .cardart__stack{position:relative; width:4.2rem; height:2.5rem}
@@ -673,18 +740,18 @@ button{font:inherit; color:inherit}
    opacity: band-on-card is nearly the same value in dark, which left the back
    two windows invisible there. */
 #site .cardart__stack span{position:absolute; width:2.8rem; height:1.75rem;
-  border:1.5px solid var(--dim); border-radius:4px; background:var(--card)}
+  border:1.5px solid var(--moss); border-radius:4px; background:var(--stone-lit)}
 #site .cardart__stack span:nth-child(1){opacity:.35}
 #site .cardart__stack span:nth-child(2){left:.45rem; top:.35rem; opacity:.6}
 #site .cardart__stack span:nth-child(3){left:.9rem; top:.7rem;
-  border-color:var(--mark); background:var(--card)}
+  border-color:var(--moss); background:var(--path)}
 
 /* Filled rooms in --dim, not outlined in --line: --line on --card is nearly
    the same value in dark and the whole figure vanished there. --dim is the
    muted text colour, so it is guaranteed to carry against both cards. */
 #site .cardart__map{width:4.25rem; height:2.75rem}
-#site .cardart__map path{fill:none; stroke:var(--dim); stroke-width:2; stroke-linecap:round; opacity:.5}
-#site .cardart__map rect{fill:var(--dim); opacity:.55}
+#site .cardart__map path{fill:none; stroke:var(--moss); stroke-width:2; stroke-linecap:round; opacity:.5}
+#site .cardart__map rect{fill:var(--moss); opacity:.55}
 #site .cardart__map rect.is-here{fill:var(--mark); opacity:1}
 
 /* Overlapping faces; the last circle counts whoever did not fit. */
@@ -695,23 +762,23 @@ button{font:inherit; color:inherit}
    in dark. */
 #site .cardart__face{display:flex; align-items:center; justify-content:center;
   width:2.05rem; height:2.05rem; border-radius:50%; overflow:hidden; background:var(--band);
-  border:2px solid var(--card); box-shadow:inset 0 0 0 1px var(--line);
+  border:2px solid var(--stone); box-shadow:inset 0 0 0 1px var(--stone-edge);
   font-family:var(--display); font-size:.62rem; color:var(--dim)}
 #site .cardart__face + .cardart__face{margin-left:-.55rem}
 #site .cardart__face img{width:100%; height:100%; object-fit:cover}
 #site .cardart__face--more{color:var(--mark)}
 
 #site .cardart__pill{display:inline-flex; align-items:center; gap:.4rem;
-  padding:.2rem .6rem .2rem .5rem; background:var(--band); border:1px solid var(--line);
-  border-radius:20px; font-family:var(--display); font-size:.78rem; text-decoration:none}
+  padding:.2rem .65rem .2rem .55rem; background:var(--slab); border:1.5px solid var(--stone-edge);
+  border-radius:8px; color:var(--slab-ink); font-size:.95rem; font-weight:700; text-decoration:none}
 #site .cardart__pill svg{width:.9rem; height:.9rem; flex:none}
-#site .cardart__pill:hover{border-color:var(--mark)}
-#site .cardart__star{color:var(--mark)}
+#site .cardart__pill:hover{background:var(--slab-lit)}
+#site .cardart__star{color:var(--carve)}
 /* Green because green means "online" everywhere, not because the palette has a
    green - it deliberately does not, so this one is written out. */
-#site .cardart__dot{width:.5rem; height:.5rem; border-radius:50%; background:#4f8a5f; flex:none}
+#site .cardart__dot{width:.55rem; height:.55rem; border-radius:50%; background:#3e9b3a; flex:none}
 /* the size of the room, then how many are in it right now */
-#site .cardart__now{display:inline-flex; align-items:center; gap:.35rem; color:var(--dim)}
+#site .cardart__now{display:inline-flex; align-items:center; gap:.35rem; color:var(--ink-soft); font-weight:500}
 #site .cardart__now::before{content:"·"; color:var(--mark); opacity:.55; margin-right:.15rem}
 
 /* — the screenshots, at thumbnail size —
@@ -722,28 +789,31 @@ button{font:inherit; color:inherit}
    screenshots and are the same kind of aside, so they read as one device
    rather than as a heading and a footnote. */
 
-#site .shots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem}
-@media (max-width:40rem){ #site .shots{grid-template-columns:1fr} }
-#site .shot{display:block; overflow:hidden; background:var(--ink-d);
-  border:1px solid var(--line); border-radius:10px}
-#site .shot:hover{border-color:var(--mark)}
-/* contain, not cover, and 16:10 rather than 16:9: the community shots run from
-   0.86 to 1.86 wide, so no single ratio can crop-to-fill without taking the
-   sides off half of them. Letterboxed against the dark ground they mostly are
-   anyway, which is the same call the section made for its big panel. */
-/* height:auto matters: wp_get_attachment_image() emits width/height attributes,
-   and a specified height leaves aspect-ratio nothing to compute - the box kept
-   the full height of a tall screenshot instead of the 16:10 asked for. */
-#site .shot img{width:100%; height:auto; aspect-ratio:16/10; object-fit:contain; display:block}
+#site .shots{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:2.4rem; align-items:start}
+#site .shot{display:block; padding:7px; background:var(--slab); border:1.5px solid var(--stone-edge);
+  border-radius:8px; box-shadow:var(--slab-sh)}
+#site .shot:nth-child(2){margin-top:4rem}
+#site .shot:nth-child(3){margin-top:1.5rem}
+#site .shot:hover{background:var(--slab-lit)}
+@media (max-width:760px){
+  #site .shots{grid-template-columns:1fr; gap:1.4rem}
+  #site .shot:nth-child(n){margin-top:0}
+}
+/* contain, not cover: the community shots run from 0.86 to 1.86 wide, so no
+   one ratio can crop-to-fill without taking the sides off half of them.
+   height:auto because the width/height attributes would otherwise win. */
+#site .shot img{width:100%; height:auto; aspect-ratio:16/10; object-fit:contain; display:block;
+  border-radius:3px; background:#13201a}
 
 /* the spec line: everything the six cards have no room to say. Set as a
    run rather than its own section, so the full list costs three lines
    instead of a screen, and reads as the spec sheet it is. */
-#site .specs{margin-top:clamp(1.75rem,3.5vw,2.5rem); padding-top:clamp(1.4rem,2.5vw,1.8rem);
-  border-top:1px solid var(--line); font-family:var(--display); font-size:.78rem;
-  letter-spacing:.02em; line-height:1.9; color:var(--dim)}
-#site .specs b{font-weight:600; color:var(--ink); margin-inline:.55ch 1ch}
-#site .specs .sep{color:var(--mark); opacity:.55; margin-inline:.6ch}
+#site .specs{max-width:900px; margin:clamp(3rem,6vw,5rem) auto 0; text-align:center;
+  font-size:1.1rem; line-height:2.2; color:var(--ink)}
+#site .specs .mk{display:none}
+#site .specs b{display:block; font:400 1.05rem var(--carve-face); letter-spacing:.2em;
+  text-transform:uppercase; color:var(--eyebrow); margin-bottom:.3rem}
+#site .specs .sep{color:var(--carve); margin-inline:1.1ch}
 
 /* — page routing: the prototype carries two views in one document — */
 #site .page{display:none}
@@ -914,7 +984,7 @@ button{font:inherit; color:inherit}
 
 /* 17rem lands three per row, so five cards break 3+2 rather than
    stranding the fifth alone on a second row */
-#site .ways{display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+#site .ways{display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
 #site .way{background:var(--card); border:1px solid var(--line); border-radius:12px;
   padding:1.15rem 1.25rem 1.25rem}
 #site .way > svg{width:1.3rem; height:1.3rem; color:var(--mark); margin-bottom:.7rem}
@@ -977,7 +1047,7 @@ button{font:inherit; color:inherit}
   border-radius:4px; white-space:normal; word-break:normal; font-size:.85em}
 
 /* said once, not once per platform tab as the current page does */
-#site .calls{display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+#site .calls{display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr))}
 #site .call{background:var(--band); border:1px solid var(--line); border-left:3px solid var(--mark);
   border-radius:0 12px 12px 0; padding:1.15rem 1.3rem}
 #site .call h3{font-size:.98rem; margin-bottom:.35rem; display:flex; align-items:center; gap:.5rem}
@@ -990,104 +1060,118 @@ button{font:inherit; color:inherit}
   border-top:1px solid var(--line); font-size:.79rem; line-height:1.75;
   color:var(--dim); max-width:66ch}
 
-/* — games: modelled on Mudlet's own profile picker — */
+/* — games: stone slabs with a plate for each world's logo — */
 #site .games{padding-block:var(--secpad)}
-#site .pgrid{display:grid; gap:.7rem; grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr))}
-#site .pcard{background:var(--card); border:1px solid var(--line); border-radius:11px; padding:.85rem;
-  display:flex; flex-direction:column; gap:.6rem; text-decoration:none; transition:.15s}
-#site .pcard:hover{border-color:var(--accent2); box-shadow:0 8px 20px -12px rgba(var(--sh),.45)}
-#site .plogo{height:3.1rem; display:grid; place-items:center; background:var(--cream);
-  border-radius:7px; overflow:hidden; padding:.35rem}
-/* min-*:0 releases the grid item's automatic minimum size, which for an image
-   is its intrinsic pixels and outranks max-height. These tiles are narrow
-   enough that width binds first, so nothing overflows today — but a wider tile
-   with the same rule does, which is exactly what happened to .rgame__logo in
-   the theme's blocks.css. max-* only shrinks, so small logos still draw at
-   their own size rather than being upscaled to fill the tile. */
+#site .games .head{max-width:560px}
+#site .pgrid{display:flex; flex-wrap:wrap; gap:1.4rem 1.2rem; margin-top:1rem}
+#site .pcard{width:calc((100% - 4 * 1.2rem) / 5); min-width:0; display:flex; flex-direction:column; gap:.15rem;
+  padding:.7rem .75rem .9rem; text-decoration:none; background:var(--slab);
+  border:1.5px solid var(--stone-edge); border-radius:8px; box-shadow:var(--slab-sh)}
+#site .pcard:nth-child(3n+2){transform:translateY(14px)}
+#site .pcard:nth-child(4n){transform:translateY(-8px)}
+#site .pcard:hover{background:var(--slab-lit)}
+@media (max-width:1060px){ #site .pcard{width:calc((100% - 3 * 1.2rem) / 4)} }
+@media (max-width:760px){ #site .pcard{width:calc((100% - 1.2rem) / 2); transform:none !important} }
+/* Light plate: most bundled logos are drawn for a light page. */
+#site .plogo{height:52px; display:grid; place-items:center; background:var(--cream);
+  border-radius:4px; overflow:hidden; padding:.3rem; margin-bottom:.45rem;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+/* min-*:0 releases the automatic minimum size, which for an image is its
+   intrinsic pixels and outranks max-height. */
 #site .plogo img{min-width:0; min-height:0; max-height:100%; max-width:100%;
   width:auto; height:auto; object-fit:contain}
-#site .pcard b{font-size:.88rem; font-weight:600; line-height:1.3}
-#site .pcard span{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.72rem; color:var(--dim);
+#site .pcard b{font-weight:700; line-height:1.2; color:var(--slab-ink)}
+#site .pcard span{font-family:var(--mono); font-size:.88rem; color:var(--carve);
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-#site .pmore{background:var(--band); border-style:dashed; align-items:center; justify-content:center;
-  text-align:center; gap:.2rem}
-#site .pmore b{font-size:1.15rem; font-family:var(--display); color:var(--link)}
-#site .pmore span{font-family:var(--body); white-space:normal}
+#site .pmore{justify-content:center; align-items:flex-start; background:var(--path); border-color:var(--path-shade)}
+#site .pmore:hover{background:var(--path)}
+#site .pmore b{font:400 2.4rem/1 var(--carve-face); color:var(--moss)}
+#site .pmore span{font-family:var(--body); font-size:1rem; white-space:normal; color:var(--ink-soft)}
 
 /* — prose — */
 #site .sec{padding-block:var(--secpad)}
-#site .split{display:grid; grid-template-columns:repeat(auto-fit,minmax(19rem,1fr)); gap:2.75rem}
-#site .split h2{font-size:clamp(1.4rem,3vw,1.85rem); margin-bottom:1rem}
-#site .split p{color:var(--dim); margin-bottom:1rem}
-/* The line under the quotation. Was an inline style until the copy moved into
-   inc/front-content.php and the template stopped hand-writing the markup. */
+#site .split{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr)); gap:2.75rem}
+#site .split h2{font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.08; margin-bottom:1.2rem}
+#site .split p{color:var(--ink-soft); margin-bottom:1rem}
 #site .split__note{margin-top:1rem}
-#site .quote{background:var(--band); border-left:3px solid var(--accent2); border-radius:0 10px 10px 0;
-  padding:1.3rem 1.4rem; font-size:.97rem; line-height:1.65; color:var(--ink)}
+#site .walk .split{grid-template-columns:1fr 1fr; column-gap:260px}
+#site .walk .split > div{min-width:0; max-width:33rem}
+#site .walk .split > div:first-child{justify-self:end}
+#site .walk .split > div:last-child{margin-top:6rem}
+@media (max-width:1060px){ #site .walk .split{column-gap:180px} }
+@media (max-width:760px){
+  #site .walk .split{grid-template-columns:1fr}
+  #site .walk .split > div{justify-self:stretch !important; max-width:none}
+  #site .walk .split > div:last-child{margin-top:1rem}
+}
+#site .quote{margin:0 0 1.2rem; padding:0 0 0 1.1rem; border-left:5px solid var(--path-shade);
+  font-size:1.12rem; line-height:1.55; color:var(--ink)}
+#site .quote p{color:var(--ink)}
 #site .quote cite{display:block; margin-top:.6rem; font-style:normal;
-  font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.75rem; letter-spacing:.05em;
-  text-transform:uppercase; color:var(--dim)}
+  font:400 .82rem var(--carve-face); letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft)}
 
 /* — news — */
 #site .newsband{background:var(--band); border-block:1px solid var(--line); padding-block:var(--secpad)}
-#site .ncards{display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:1.1rem}
+#site .ncards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap:1.1rem}
 #site .ncard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.3rem 1.35rem;
   text-decoration:none; display:flex; flex-direction:column; gap:.5rem; transition:.15s}
-#site .ncard:hover{transform:translateY(-2px); box-shadow:0 14px 30px -18px rgba(var(--sh),.5)}
-#site .ncard .tag{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.7rem;
-  letter-spacing:.09em; text-transform:uppercase; color:var(--link); font-weight:600}
-#site .ncard h3{font-size:1.05rem}
-#site .ncard p{font-size:.9rem; color:var(--dim); line-height:1.55}
-#site .ncard time{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.76rem;
-  color:var(--dim); margin-top:auto}
+#site .ncard:hover{box-shadow:0 14px 30px -18px rgba(var(--sh),.5)}
+#site .ncard .tag{align-self:flex-start; border-radius:5px; border:1px solid var(--stone-edge);
+  font:400 .82rem var(--carve-face); letter-spacing:.22em; text-transform:uppercase;
+  color:var(--slab-ink); background:var(--slab); padding:.2rem .55rem}
+#site .ncard h3{font-size:1.5rem; line-height:1.15}
+#site .ncard p{color:var(--ink-soft); line-height:1.55}
+#site .ncard time{font-family:var(--mono); font-size:.92rem; color:var(--ink-soft); margin-top:auto}
+#site .walk .ncard{background:none; border:0; border-radius:0; padding:0; gap:.3rem; box-shadow:none}
+#site .walk .ncard h3{font-size:1.9rem}
+#site .walk .ncard:hover h3{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px}
+#site .walk .ncard time{margin-top:.3rem}
 
-/* — hop in: the v1 closing section, kept. Dark, so it reads as one
-     outro zone with the footer beneath it. Orange lifts to --ember
-     here because #c44400 is too dark to sit on the terminal ground. — */
-#site .hopin{background:var(--ink-d); color:var(--on-d);
-  padding-block:var(--secpad); border-bottom:1px solid var(--line-d)}
-#site .hopin .eyebrow{color:var(--on-d-dim); border-bottom-color:var(--line-d)}
-#site .hopin .eyebrow::before{color:var(--ember)}
-#site .hopin h2{color:var(--on-d)}
-#site .hopin .sub{color:var(--on-d-dim)}
-#site .hops{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
-#site .hop{border:1px solid var(--line-d); border-radius:12px; padding:1.4rem 1.35rem 1.5rem;
-  background:var(--ink-d2); display:flex; flex-direction:column; gap:.65rem; align-items:flex-start}
-#site .hop > svg{width:1.4rem; height:1.4rem; color:var(--ember)}
-#site .hop h3{font-size:1.02rem; color:var(--on-d)}
-#site .hop p{font-size:.93rem; line-height:1.65; color:var(--on-d-dim); flex:1}
-#site .hop__go{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.85rem; font-weight:500;
-  text-decoration:none; color:var(--ember); display:inline-flex; gap:.55ch; align-items:baseline}
-#site .hop__go::before{content:'>'; color:var(--ember); opacity:.7}
-#site .hop__go:hover{text-decoration:underline; text-underline-offset:3px}
+/* — hop in: four ways in, standing in the clearing the path ends at — */
+#site .hopin{padding-block:var(--secpad)}
+#site .hopin .head{max-width:560px}
+#site .hopin .sub{font-size:1.15rem; max-width:30rem}
+#site .hops{display:grid; gap:2rem; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:11rem}
+@media (max-width:1060px){ #site .hops{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2.6rem} }
+@media (max-width:760px){ #site .hops{grid-template-columns:1fr; margin-top:3rem} }
+#site .hop{display:flex; flex-direction:column; gap:.5rem; align-items:flex-start; padding-top:1.6rem}
+#site .hop > svg{width:1.6rem; height:1.6rem; color:var(--moss)}
+#site .hop h3{font-size:1.75rem; line-height:1.1}
+#site .hop p{color:var(--ink-soft); flex:1; margin-bottom:.5rem}
+#site .hop__links{display:flex; gap:.5rem; flex-wrap:wrap}
+#site .hop__go{display:inline-block; border-radius:8px; background:var(--orange); color:var(--on-accent);
+  text-decoration:none; font-weight:700; padding:.45rem .9rem}
+#site .hop__go:hover{background:var(--rust)}
 
-/* — footer: the v1 terminal footer, kept — */
-#site .foot{background:var(--ink-d); color:var(--on-d-dim);
-  font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.82rem; line-height:1.7}
-#site .foot .w{padding-block:3rem 0}
-#site .foot__grid{display:flex; gap:2.5rem 3.25rem; flex-wrap:wrap; margin-bottom:2.5rem}
-#site .foot__col{display:flex; flex-direction:column; gap:.45rem}
-#site .foot__col b{color:var(--on-d); font-weight:500; font-size:.72rem;
-  letter-spacing:.11em; text-transform:uppercase; margin-bottom:.35rem}
-#site .foot__col a{text-decoration:none; display:flex; align-items:center; gap:.55rem; width:fit-content}
-#site .foot__col a:hover{color:var(--ember)}
+/* — footer: soil under the meadow, rounded where it meets it — */
+#site .foot{position:relative; z-index:2; margin-top:-2.4rem; background:var(--soil); color:var(--soil-soft);
+  border-radius:50% 50% 0 0 / 2.6rem 2.6rem 0 0; font-size:1rem; line-height:1.6}
+#site .foot .w{padding-block:5rem 0}
+#site .foot__grid{display:flex; gap:2.5rem 3.25rem; flex-wrap:wrap; margin-bottom:2.4rem}
+#site .foot__col{display:flex; flex-direction:column; gap:.35rem}
+#site .foot__col b{font:400 .9rem var(--carve-face); letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ember); margin-bottom:.35rem}
+#site .foot__col a{color:var(--soil-ink); text-decoration:none; display:flex; align-items:center; gap:.55rem; width:fit-content}
+#site .foot__col a:hover{text-decoration:underline; text-underline-offset:3px}
 #site .foot__col svg{width:1rem; height:1rem; flex:none; opacity:.75}
 #site .foot__col a:hover svg{opacity:1}
-#site .foot__brand{display:flex; align-items:center; gap:.5rem; color:var(--on-d);
-  font-size:1rem; font-weight:600; margin-bottom:.85rem}
-#site .foot__brand img{width:1.5rem; height:1.5rem}
-#site .foot__blurb{max-width:26ch; font-size:.79rem}
+#site .foot__brand{display:flex; align-items:center; gap:.5rem; color:var(--soil-ink);
+  font:400 1.55rem/1 var(--carve-face); margin-bottom:.85rem}
+#site .foot__brand img{width:2.1rem; height:2.1rem}
+#site .foot__brand .mk{color:var(--ember)}
+#site .foot__blurb{max-width:17rem}
 #site .foot__end{display:flex; gap:1.2rem; flex-wrap:wrap; align-items:center;
-  border-top:1px solid var(--line-d); padding-block:1.4rem 3rem; font-size:.76rem}
-#site .foot__end a{text-decoration:none}
-#site .foot__end a:hover{color:var(--ember)}
+  border-top:1px solid var(--soil-line); padding-block:1.1rem 2.2rem; font-size:.92rem}
+#site .foot__end a{color:var(--soil-soft); text-decoration:none}
+#site .foot__end a:hover{color:var(--soil-ink); text-decoration:underline}
 #site .langs{margin-left:auto; display:flex; gap:.8rem}
 #site .langs a[aria-current]{color:var(--ember)}
 
 @media (prefers-reduced-motion:reduce){ #site .ncard:hover{transform:none} }
 
 /* the nav gains a current state now that a nav item leads somewhere */
-#site .topnav a[aria-current]{color:var(--ink); background:var(--band)}
+#site .topnav a[aria-current]{color:var(--ink); text-decoration:underline;
+  text-decoration-thickness:2px; text-underline-offset:5px}
 
 /* ── archive ──────────────────────────────────────────────────────── */
 #site .archive{padding-block:var(--secpad)}
@@ -1155,7 +1239,7 @@ button{font:inherit; color:inherit}
      closing strip and stays a third of the height. */
   #site .rail{position:static; margin-top:1.25rem; padding-top:1.9rem;
     border-top:1px solid var(--line); display:grid; align-items:start;
-    grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:1.6rem 2.25rem}
+    grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap:1.6rem 2.25rem}
 }
 
 /* ── the rail ──────────────────────────────────────────────────────
@@ -1358,7 +1442,7 @@ button{font:inherit; color:inherit}
 #site .outline > b{display:block; font-family:var(--display); font-size:.72rem;
   font-weight:500; letter-spacing:.11em; text-transform:uppercase; color:var(--dim);
   padding-bottom:.55rem; margin-bottom:.55rem; border-bottom:1px solid var(--line)}
-#site .olist{display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));
+#site .olist{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));
   gap:.1rem .9rem; counter-reset:o}
 /* The rail is 15.5rem, narrower than one auto-fit track asks for: say one
    column rather than leave the grid to overflow its panel. */
@@ -1479,21 +1563,21 @@ button{font:inherit; color:inherit}
 /* The download card stays dark in both themes, like the hero terminal: it is
    the one thing on the page that is a way out of it. */
 #site .pl-dl{display:flex; align-items:center; justify-content:space-between; gap:1.1rem 1.5rem;
-  flex-wrap:wrap; padding:1.4rem 1.5rem; border-radius:16px; color:#e8dcc6;
-  background:radial-gradient(120% 140% at 100% 0%, rgba(245,108,39,.28), transparent 55%), #1e1813;
-  border:1px solid #3a2f24; box-shadow:0 22px 44px -30px rgba(var(--sh),.7)}
+  flex-wrap:wrap; padding:1.4rem 1.5rem; border-radius:8px; color:#d3e9cc;
+  background:radial-gradient(120% 140% at 100% 0%, rgba(240,220,120,.2), transparent 55%), #13201a;
+  border:1px solid #2b3d31; box-shadow:0 22px 44px -30px rgba(var(--sh),.7)}
 #site .pl-dl__text{display:grid; gap:.45rem; min-width:0}
-#site .pl-dl__os{display:flex; gap:.8rem; font-size:1.3rem; color:#9c8f7c}
+#site .pl-dl__os{display:flex; gap:.8rem; font-size:1.3rem; color:#81a088}
 #site .prose .pl-dl__say{margin:0; font-family:var(--display); font-weight:var(--dw);
   font-size:clamp(1.1rem,2.4vw,1.3rem); letter-spacing:var(--dls); line-height:1.35}
-#site .prose .pl-dl__say a{color:#f56c27}
-#site .prose .pl-dl__say a:hover{color:#ff8a4d}
-#site .pl-dl__when{font-family:var(--display); font-size:.74rem; color:#9c8f7c}
+#site .prose .pl-dl__say a{color:#f0dc78}
+#site .prose .pl-dl__say a:hover{color:#fff6af}
+#site .pl-dl__when{font-family:var(--display); font-size:.85rem; color:#81a088}
 #site .prose .pl-dl__btn{display:inline-flex; align-items:center; gap:.6rem; flex:none;
-  padding:.85rem 1.5rem; border-radius:999px; background:#f56c27; color:#17130e;
-  font-weight:600; text-decoration:none; box-shadow:0 14px 30px -14px rgba(245,108,39,.6);
+  padding:.85rem 1.5rem; border-radius:8px; background:#f0dc78; color:#13201a;
+  font-weight:700; text-decoration:none; box-shadow:0 14px 30px -14px rgba(240,220,120,.45);
   transition:background .13s, transform .13s}
-#site .prose .pl-dl__btn:hover{background:#ff8a4d; color:#17130e; transform:translateY(-1px)}
+#site .prose .pl-dl__btn:hover{background:#fff6af; color:#13201a; transform:translateY(-1px)}
 
 /* A bigger sibling of the credit pills above it, not a rubber stamp. */
 #site .prose .pl-stamp{display:inline-flex; align-items:center; gap:.6rem; margin-top:.8rem;
@@ -1561,8 +1645,8 @@ button{font:inherit; color:inherit}
    reason the hero terminal does: this is console output, and Mudlet's own
    changelog is read in a console. Issue numbers are links, in the terminal
    palette's cool, so a wall of fixes still has a way in. */
-#site .chlog{--c-bg:#1e1813; --c-bar:#2b231b; --c-line:#3a2f24; --c-fg:#e8dcc6;
-  --c-dim:#9c8f7c; --c-hot:#f56c27; --c-cool:#82c0c7; --c-sys:#8a9a5b;
+#site .chlog{--c-bg:#13201a; --c-bar:#1a2a21; --c-line:#2b3d31; --c-fg:#d3e9cc;
+  --c-dim:#81a088; --c-hot:#f0dc78; --c-cool:#9fdc8a; --c-sys:#81a088;
   margin-block:1.9rem; background:var(--c-bg); border:1px solid var(--c-line);
   border-radius:12px; overflow:hidden; color:var(--c-fg);
   font-family:var(--display); font-size:.83rem; line-height:1.75}
@@ -1634,7 +1718,7 @@ button{font:inherit; color:inherit}
   font-family:var(--display); font-size:.5rem; letter-spacing:.02em}
 #site .credits__av img{width:100%; height:100%; object-fit:cover; display:block}
 #site .credits__p b{font-size:.78rem; font-weight:500; color:var(--ink)}
-#site .credits__p .c{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.66rem;
+#site .credits__p .c{font-family:var(--mono); font-size:.66rem;
   color:var(--dim); font-variant-numeric:tabular-nums}
 
 /* ── the post rail ────────────────────────────────────────────────

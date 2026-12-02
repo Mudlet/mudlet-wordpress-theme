@@ -23,7 +23,7 @@ $mudlet_specs = mudlet_front_specs();
 ?>
 <section class="sec">
 	<div class="w">
-		<div class="split">
+		<div class="split" data-x=".5">
 		<div>
 			<h2><?php esc_html_e( 'What is Mudlet?', 'mudlet' ); ?></h2>
 			<?php foreach ( (array) $mudlet_about['intro'] as $mudlet_para ) : ?>
@@ -48,7 +48,7 @@ $mudlet_specs = mudlet_front_specs();
 
 		<?php // Everything the six cards above have no room to say. ?>
 		<?php if ( $mudlet_specs ) : ?>
-			<p class="specs"><span class="mk">&gt;</span><b><?php esc_html_e( 'features', 'mudlet' ); ?></b><?php
+			<p class="specs" data-x=".5"><span class="mk">&gt;</span><b><?php esc_html_e( 'features', 'mudlet' ); ?></b><?php
 				// The trailing "and more" is the template's, not the list's: it is
 				// true of any list this long, and nobody should have to remember to
 				// type it as the last row or notice when a reorder buries it.

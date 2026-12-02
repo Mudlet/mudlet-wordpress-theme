@@ -12,8 +12,8 @@
 
 /* Fills the frame while React and the Lua runtime come up, so the iframe
  * never flashes white against the page's terminal-dark hero. */
-html, body, #root { height: 100%; margin: 0; background: #1e1813; }
-.demo-boot { height: 100%; background: #1e1813; }
+html, body, #root { height: 100%; margin: 0; background: #13201a; }
+.demo-boot { height: 100%; background: #13201a; }
 
 /* Mapper chrome. The demo floats a small createMapper panel in the corner of
  * the console (see packages/mudlet-demo/world.lua), and the panel carries its
@@ -25,7 +25,7 @@ html, body, #root { height: 100%; margin: 0; background: #1e1813; }
  * the text it floats over. */
 .map-panel-toolbar { display: none !important; }
 .map-panel {
-    border: 1px solid #3a2f24;
+    border: 1px solid #2b3d31;
     border-radius: 6px;
     overflow: hidden;
 }
@@ -57,13 +57,13 @@ html, body, #root { height: 100%; margin: 0; background: #1e1813; }
 
 /* Console type. Mudlet Web's own console font is Bitstream Vera Sans Mono
  * (Mudlet's default, bundled as base64 inside its stylesheet). The page draws
- * its boot state in IBM Plex Mono, and every glyph would change shape at the
+ * its boot state in Ubuntu Mono, and every glyph would change shape at the
  * handover — so the client takes the page's face rather than the page taking
  * the client's 600KB one. Both tokens: --font-output drives the console and
  * the command line's ghost overlay, --font-mono everything else. */
 :root {
-    --font-mono:   'IBM Plex Mono', ui-monospace, monospace;
-    --font-output: 'IBM Plex Mono', ui-monospace, monospace;
+    --font-mono:   'Ubuntu Mono', 'DejaVu Sans Mono', ui-monospace, monospace;
+    --font-output: 'Ubuntu Mono', 'DejaVu Sans Mono', ui-monospace, monospace;
 }
 
 /* Console text. Mudlet Web writes the console font size inline from profile
@@ -71,9 +71,8 @@ html, body, #root { height: 100%; margin: 0; background: #1e1813; }
  * lives here rather than as a `setFontSize(9)` call in the demo package
  * because it's a property of the embed, not of the world — it should survive
  * the package being rewritten. */
-/* The hero terminal is .78rem of a 16px root — 12.48px — and 1.8 line-height.
- * Stated in px because Mudlet Web's own root is 13px, so the same rem value
- * would come out a quarter smaller here. Matching both means the swap from the
+/* The hero terminal is 14px at 1.6 line-height. Stated in px on both sides
+ * because Mudlet Web's own root is 13px and the page's is 17px. Matching both means the swap from the
  * scripted session to the live one doesn't move the type at all. */
 /* .output-sticky is the split-scrollback pane — the strip that pins the live
  * tail to the bottom while you read back through the buffer. It is a *sibling*
@@ -81,9 +80,9 @@ html, body, #root { height: 100%; margin: 0; background: #1e1813; }
  * `font-size: 11pt` onto both from profile settings. Naming only the wrapper
  * left the type jumping a size the moment anyone scrolled up. */
 .output-wrapper,
-.output-sticky { font-size: 12.48px !important; }
+.output-sticky { font-size: 14px !important; }
 .output-container,
-.output-sticky-content { line-height: 1.8; }
+.output-sticky-content { line-height: 1.6; }
 /* and the same horizontal gutter as the wrapper below, so the pinned lines sit
  * in the same column as the ones they are pinning.
  *
