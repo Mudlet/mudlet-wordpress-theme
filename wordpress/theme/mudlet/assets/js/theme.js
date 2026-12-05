@@ -2148,4 +2148,136 @@
 			}
 		});
 	})();
+
+	// ── the walk: the logo's path, winding down the front page ───────────
+	// Through every [data-x] anchor in .walk, x a fraction of its width.
+	(function () {
+		var walk = document.querySelector('.walk');
+		var cv = document.getElementById('way');
+		var plinth = document.querySelector('.plinth');
+		if (!walk || !cv || !cv.getContext || !plinth) return;
+
+		function catmull(p, steps) {
+			var out = [];
+			for (var i = 0; i < p.length - 1; i++) {
+				var p0 = p[Math.max(0, i - 1)], p1 = p[i], p2 = p[i + 1], p3 = p[Math.min(p.length - 1, i + 2)];
+				for (var s = 0; s < steps; s++) {
+					var t = s / steps, t2 = t * t, t3 = t2 * t;
+					out.push([
+						0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+						0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
+						p1[2] + (p2[2] - p1[2]) * t]);
+				}
+			}
+			out.push(p[p.length - 1]);
+			return out;
+		}
+
+		function band(ctx, line, color, dx, dy, extra) {
+			var L = [], R = [], i;
+			for (i = 0; i < line.length; i++) {
+				var a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)];
+				var tx = b[0] - a[0], ty = b[1] - a[1];
+				var m = Math.hypot(tx, ty) || 1;
+				tx /= m; ty /= m;
+				var w = line[i][2] / 2 + extra;
+				L.push([line[i][0] + dx - ty * w, line[i][1] + dy + tx * w]);
+				R.push([line[i][0] + dx + ty * w, line[i][1] + dy - tx * w]);
+			}
+			ctx.fillStyle = color;
+			ctx.beginPath();
+			for (i = 0; i < L.length; i++) i ? ctx.lineTo(L[i][0], L[i][1]) : ctx.moveTo(L[i][0], L[i][1]);
+			for (i = R.length - 1; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]);
+			ctx.closePath();
+			ctx.fill();
+			var e = line[line.length - 1];
+			ctx.beginPath();
+			ctx.arc(e[0] + dx, e[1] + dy, e[2] / 2 + extra, 0, Math.PI * 2);
+			ctx.fill();
+		}
+
+		var drawn = '';
+		function draw() {
+			var css = getComputedStyle(walk);
+			var light = css.getPropertyValue('--path').trim() || '#fff6af';
+			var shade = css.getPropertyValue('--path-shade').trim() || '#f3cf48';
+			var W = walk.clientWidth, H = walk.clientHeight;
+			var narrow = matchMedia('(max-width:760px)').matches, top = walk.getBoundingClientRect().top;
+			var trunk = narrow ? 84 : 184, edge = W + 8;
+			var pl = plinth.getBoundingClientRect();
+			// the canvas reaches up behind the hero's ground so the path leaves
+			// from under the plinth rather than starting at the walk's edge
+			var lift = Math.max(0, top - pl.top - 8), pc = pl.left + pl.width / 2;
+			// WebKit leaves a canvas over 16.7M pixels blank, and the walk is tall
+			var dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(16e6 / (W * (H + lift))));
+			var key = [W, H, Math.round(lift), Math.round(pc), light, shade, dpr].join();
+			if (key === drawn) return;
+			drawn = key;
+			cv.style.top = -lift + 'px';
+			cv.style.height = (H + lift) + 'px';
+			cv.width = W * dpr;
+			cv.height = (H + lift) * dpr;
+			var ctx = cv.getContext('2d');
+			ctx.setTransform(dpr, 0, 0, dpr, 0, lift * dpr);
+			var out = -lift + pl.height + 8;
+			var lead = [[pc, -lift, trunk * 0.8], [pc, out, trunk * 0.8]];
+			var pts = [];
+			if (narrow) {
+				pts.push([W * 0.66, out + 210, trunk]);
+				pts.push([edge, out + 420, trunk]);
+			}
+			var anchors = walk.querySelectorAll('[data-x]');
+			for (var i = 0; i < anchors.length; i++) {
+				var b = anchors[i].getBoundingClientRect();
+				var y = (b.top + b.bottom) / 2 - top;
+				if (narrow ? y < out + 650 : y < out + 220) continue;
+				pts.push([narrow ? edge : W * parseFloat(anchors[i].getAttribute('data-x')), y, trunk, b.height]);
+			}
+			var fork = document.getElementById('fork');
+			var clearing = null;
+			if (fork && !narrow) {
+				var fb = fork.getBoundingClientRect();
+				clearing = { x: W / 2, y: (fb.top + fb.bottom) / 2 - top,
+					rx: Math.min(W / 2 - 8, fb.width / 2 + 70), ry: fb.height / 2 + 70 };
+			}
+			var end = clearing ? [W / 2, clearing.y - clearing.ry + 40, trunk] : [edge, H + 40, trunk];
+			pts.sort(function (p, q) { return p[1] - q[1]; });
+			var gap = narrow ? 300 : 340;
+			var kept = lead.slice();
+			pts.forEach(function (p) {
+				if (end[1] - p[1] < gap * 0.7) return;
+				var prev = kept[kept.length - 1];
+				if (p[1] - prev[1] > gap) kept.push(p);
+				else if (kept.length > lead.length && (p[3] || 0) > (prev[3] || 0) && p[1] - kept[kept.length - 2][1] > gap) kept[kept.length - 1] = p;
+			});
+			kept.push(end);
+			var line = catmull(kept, 48);
+			function oval(color, dx, dy, extra) {
+				ctx.fillStyle = color;
+				ctx.beginPath();
+				ctx.ellipse(clearing.x + dx, clearing.y + dy, clearing.rx + extra, clearing.ry + extra, 0, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.filter = 'blur(5px)';
+			ctx.globalAlpha = 0.55;
+			band(ctx, line, shade, 7, 5, 1);
+			if (clearing) oval(shade, 7, 5, 1);
+			ctx.filter = 'none';
+			ctx.globalAlpha = 1;
+			band(ctx, line, light, 0, 0, 0);
+			if (clearing) oval(light, 0, 0, 0);
+		}
+
+		var queued = 0;
+		function later() {
+			if (queued) return;
+			queued = requestAnimationFrame(function () { queued = 0; draw(); });
+		}
+		draw();
+		if ('ResizeObserver' in window) new ResizeObserver(later).observe(walk);
+		window.addEventListener('resize', later);
+		window.addEventListener('load', later);
+		if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+		new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+	})();
 })();

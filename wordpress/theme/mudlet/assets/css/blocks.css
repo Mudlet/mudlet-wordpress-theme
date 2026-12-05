@@ -37,7 +37,7 @@
 .rgames {
 	display: grid;
 	gap: 1rem;
-	grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
 }
 
 .rgame {
@@ -407,7 +407,7 @@
 ul.wp-block-list.is-style-mudlet-screencasts {
 	display: grid;
 	gap: .55rem;
-	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
 	/* margin-block, not margin: in the editor this element also carries
 	   .block-editor-block-list__block, which is centred in the canvas with
 	   auto inline margins. Zeroing all four sent the whole list to the left

@@ -17,8 +17,9 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <section class="hero">
-	<div class="w">
-		<div>
+	<img class="hero__arch" src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/arch.svg' ); ?>" alt="" width="1560" height="1560" fetchpriority="high" decoding="async">
+	<div class="sky">
+		<div class="in">
 			<h1>
 				<?php
 				printf(
@@ -43,7 +44,22 @@ defined( 'ABSPATH' ) || exit;
 				?>
 			</p>
 		</div>
+	</div>
 
+	<div class="ground">
+		<svg class="hills" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+			<defs>
+				<linearGradient id="hl-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hl-d0"/><stop offset="1" class="hl-d1"/></linearGradient>
+				<linearGradient id="hl-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hl-b0"/><stop offset=".55" class="hl-b1"/></linearGradient>
+				<linearGradient id="hl-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hl-f0"/><stop offset="1" class="hl-f1"/></linearGradient>
+				<filter id="hl-soft" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+			</defs>
+			<path d="M430 80 C560 18 700 -6 820 22 S960 58 1000 46 L1000 300 L430 300 Z" fill="url(#hl-d)" filter="url(#hl-soft)"/>
+			<path d="M-10 36 C150 26 320 62 520 112 S850 126 1010 98 L1010 610 L-10 610 Z" fill="url(#hl-b)" filter="url(#hl-soft)"/>
+			<path d="M-10 236 C200 200 420 262 640 252 S900 190 1010 214 L1010 610 L-10 610 Z" fill="url(#hl-f)"/>
+		</svg>
+
+		<div class="plinthed">
 		<div class="heroterm" id="term">
 			<div class="term__bar">
 				<span class="term__dot" aria-hidden="true"></span><span class="term__dot" aria-hidden="true"></span><span class="term__dot" aria-hidden="true"></span>
@@ -59,7 +75,7 @@ defined( 'ABSPATH' ) || exit;
 					<p class="ln ln--sys step">*** <?php esc_html_e( 'connected', 'mudlet' ); ?> ***</p>
 					<p class="ln ln--gap step" aria-hidden="true"></p>
 					<p class="ln ln--room step"><?php esc_html_e( 'The Front Page', 'mudlet' ); ?></p>
-					<p class="ln ln--desc step"><?php esc_html_e( 'A wide room under a banner in letters the colour of a struck match: play immersive, multiplayer, pure-text games. On a plinth in the centre, a terminal running a small MUD.', 'mudlet' ); ?></p>
+					<p class="ln ln--desc step"><?php esc_html_e( 'A wide room under a banner in letters cut deep into a sandstone arch: play immersive, multiplayer, pure-text games. On a plinth in the centre, a terminal running a small MUD.', 'mudlet' ); ?></p>
 					<p class="ln ln--gap step" aria-hidden="true"></p>
 					<p class="ln ln--exits step"><?php esc_html_e( 'Exits: down, east, north, west', 'mudlet' ); ?></p>
 					<p class="ln ln--gap step" aria-hidden="true"></p>
@@ -82,6 +98,8 @@ defined( 'ABSPATH' ) || exit;
 				<!-- theme.js appends the iframe here, after load, in idle time -->
 				<div class="herolive"></div>
 			</div>
+		</div>
+		<div class="plinth" aria-hidden="true"></div>
 		</div>
 	</div>
 </section>

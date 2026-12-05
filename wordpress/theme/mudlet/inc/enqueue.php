@@ -53,7 +53,7 @@ function mudlet_fonts_url(): string {
 	 */
 	return (string) apply_filters(
 		'mudlet_fonts_url',
-		'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap'
+		'https://fonts.googleapis.com/css2?family=Forum&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap'
 	);
 }
 
