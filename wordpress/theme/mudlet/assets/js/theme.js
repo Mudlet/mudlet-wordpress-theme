@@ -689,6 +689,17 @@
 
 		function onKey(e) { if (e.key === 'Escape') close(); }
 
+		// Otherwise focus stays on this button in the host page, where Firefox's
+		// find-as-you-type takes the keystrokes and Chrome drops them.
+		function focusClient() {
+			var frame = term.querySelector('.herolive iframe');
+			var doc = frame && term.classList.contains('is-live') && frame.contentDocument;
+			var input = doc && doc.querySelector('.command-input');
+			if (!input) return;
+			frame.focus({ preventScroll: true });
+			input.focus({ preventScroll: true });
+		}
+
 		function open() {
 			if (busy) return;
 			origin = pageRect(term);
@@ -704,6 +715,7 @@
 			holdOpen(origin.h);
 			btn.setAttribute('aria-expanded', 'true');
 			document.addEventListener('keydown', onKey);
+			focusClient();
 
 			if (still.matches) return;
 			busy = true;
