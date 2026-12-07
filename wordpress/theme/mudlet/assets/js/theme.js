@@ -703,6 +703,11 @@
 		function open() {
 			if (busy) return;
 			origin = pageRect(term);
+			// Before .is-wide, never after: focus lays the client out on the spot,
+			// and at the wide size its whole buffer fits, so the browser scrolls the
+			// output to the top. The flight then starts from the small box, and the
+			// client takes that scroll for the visitor reading back and splits.
+			focusClient();
 
 			scrim = document.createElement('div');
 			scrim.className = 'termscrim';
@@ -715,7 +720,6 @@
 			holdOpen(origin.h);
 			btn.setAttribute('aria-expanded', 'true');
 			document.addEventListener('keydown', onKey);
-			focusClient();
 
 			if (still.matches) return;
 			busy = true;
