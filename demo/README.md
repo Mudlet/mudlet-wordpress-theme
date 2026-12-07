@@ -534,8 +534,8 @@ The hero creates the frame after `load`, in idle time, *underneath* an opaque
 terminal showing "mudlet web / connecting…" — so the client renders, boots and
 paints out of sight, and the swap is that cover fading off an already-painted
 frame rather than a frame fading up out of nothing. The cover lifts only when
-the frame posts `mudlet-demo:ready`, which it sends once the console has
-actually printed. If that never comes — the frame is slow, fails, or can't
+the frame posts `mudlet-demo:ready`, which it sends once the world has
+printed its first room. If that never comes — the frame is slow, fails, or can't
 load at all (the Artifact preview, `file://`) — the hero falls back to its
 scripted session.
 

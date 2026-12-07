@@ -133,7 +133,8 @@ normal case rather than an error path.
 
 ### The one contract between the halves
 
-`demo/src/main.tsx` polls for the console's first printed line and posts
+`demo/src/main.tsx` polls for the world's `*** connected ***` line - printed
+with the first room under it - and posts
 `{ type: 'mudlet-demo:ready', ok }` to `window.parent`;
 `theme/mudlet/assets/js/theme.js` listens for it. Until it arrives the hero
 shows an opaque *scripted* terminal — hand-written HTML mimicking the same room
@@ -146,8 +147,13 @@ world's opening room, change the hero's static copy in
 
 If the message never comes (slow frame, no build, or a second tab — a Mudlet
 profile is single-owner across tabs and the second one reports `ok: false`),
-the hero stays scripted after a 12s timeout. A page that "won't go live" is
-usually one of those, not a bug.
+the hero stays scripted after a 15s timeout. A page that "won't go live" is
+usually one of those, not a bug. A report that arrives after that still swaps
+in, which is why it waits for the room: a cover lifted on the boot line would
+replace the scripted room with a bare "connecting...", and leave it there if
+the world stalled. Every boot also passes through a transient "Opening…"
+screen under the same `.profile-busy` class as the second-tab one, so only
+the screens carrying `.profile-busy-msg` count as busy.
 
 ### Same origin is a hard requirement
 

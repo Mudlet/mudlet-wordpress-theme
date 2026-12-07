@@ -110,7 +110,7 @@ repair. Ordered by what it would actually answer.
 
 | Event | Why |
 | --- | --- |
-| Demo hero: reached ready vs. stayed scripted | The hero has a 12s timeout and a documented single-owner-per-tab failure. Right now nobody would know how often visitors see the scripted fallback instead of the live client. |
+| Demo hero: reached ready vs. stayed scripted | The hero has a 15s timeout and a documented single-owner-per-tab failure. Right now nobody would know how often visitors see the scripted fallback instead of the live client. |
 | Demo hero: first command typed | The difference between "saw a terminal" and "played with it". One event, not a stream — this is not session recording. |
 | `/games/` filter and search use | The facets were chosen on an argument (connection flags are facts about playing, forums are not). This is how you find out whether the argument held. |
 | Screenshot submitted / approved | The queue is new and its abuse story is untested. Volume is worth watching. |

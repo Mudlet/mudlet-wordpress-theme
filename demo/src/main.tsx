@@ -86,9 +86,11 @@ HTMLElement.prototype.focus = function (options?: FocusOptions) {
 
 createRoot(document.getElementById('root')!).render(<MudletWebApp brand={brand} />);
 
-// The page keeps its static terminal on screen until the client has actually
-// printed something — booting React, the Lua VM and PCRE2 takes a beat, and a
-// cross-fade into a live session reads better than one into an empty console.
+// The page keeps its static terminal on screen until the world has printed its
+// first room. Not the boot line: the page may already have given up and be
+// playing its scripted session, and only a room can replace that without
+// looking like a step backwards - and a console that stalls after its boot
+// line would otherwise be uncovered as a dead "connecting...".
 // Polling beats an event here: nothing in the library announces "first line
 // rendered", and the DOM is the thing the visitor is waiting for.
 (function announceReady() {
@@ -101,9 +103,9 @@ createRoot(document.getElementById('root')!).render(<MudletWebApp brand={brand} 
     let blockedSince = 0;
     const tick = window.setInterval(() => {
         const out = document.querySelector('.output-container');
-        // The demo package's own boot line — the page is showing an identical
-        // copy, and lifts it the moment this lands.
-        const ready = out?.textContent?.includes('connecting') ?? false;
+        // boot.lua swaps its connecting line for this one and prints the room
+        // under it in the same call.
+        const ready = out?.textContent?.includes('*** connected ***') ?? false;
         // A profile is single-owner across tabs, and a tab that cannot have
         // one gets ProfileBusyScreen's "open in another tab". Every boot also
         // passes through that component's "Opening…" state, under the same
