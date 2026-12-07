@@ -13,10 +13,11 @@ local SEED_WAIT = seed.SEED_WAIT
 -- Boot -----------------------------------------------------------------------
 --
 -- The page draws these same two lines while the client is still loading, in
--- the same colour, metrics and dot rhythm, and drops its copy the moment these
--- appear — so the handover is invisible and what the visitor sees is one client
--- connecting once. Change these and the markup in the theme's hero
--- (template-parts/home/hero.php, .term__boot) has to change with them.
+-- the same colour, metrics and dot rhythm, and drops its copy once D.connected
+-- has turned them into the first room — so the handover is invisible and what
+-- the visitor sees is one client connecting once. Change these and the markup
+-- in the theme's hero (template-parts/home/hero.php, .term__boot) has to change
+-- with them.
 function D.boot()
     -- Before the first line, not at connect: the page holds an identical bar
     -- over this frame while the bundle loads, so the client must already have
@@ -55,6 +56,8 @@ function D.connected()
     if D.online or not (D.animated and D.settled) then return end
     D.online = true
     if D.dotTimer then killTimer(D.dotTimer) end
+    -- demo/src/main.tsx waits for this exact text before the page lifts its
+    -- cover, so the room has to print in this same call.
     swapLastLine(C.sys, '*** connected ***')
     -- The map arrives with the first room rather than during the connect
     -- animation: the page is holding an identical copy of those two lines over

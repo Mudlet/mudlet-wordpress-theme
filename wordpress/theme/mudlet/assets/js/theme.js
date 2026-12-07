@@ -522,13 +522,13 @@
 	// Deliberately late and deliberately quiet. The client is a multi-megabyte
 	// bundle plus three wasm blobs, so it must not compete with the page: the
 	// iframe is only created after 'load', in idle time. Until the frame reports
-	// that it has actually printed something, the terminal holds a boot state —
-	// so the hero shows one client connecting once, rather than a scripted
-	// session that a second, different session then replaces.
+	// that its world has printed the first room, the terminal holds a boot
+	// state — so the hero shows one client connecting once, rather than a
+	// scripted session that a second, different session then replaces.
 	//
-	// Every exit from that state leads somewhere sensible: the frame prints and
-	// takes over; or it fails, or takes too long, or was never built at all, and
-	// the scripted session plays instead.
+	// Every exit from that state leads somewhere sensible: the room prints and
+	// the frame takes over; or it fails, or takes too long, or was never built
+	// at all, and the scripted session plays instead.
 	(function () {
 		var term = document.getElementById('term');
 		var host = term && term.querySelector('.herolive');
@@ -565,7 +565,9 @@
 			if (e.data.ok) {
 				settled = true;
 				// Both classes in one frame: the frame underneath is painted and
-				// already showing these same two lines, so there is nothing to tween.
+				// already showing the room, so there is nothing to tween. That
+				// holds for a late report as well, which replaces the scripted
+				// copy of that room with the real one.
 				term.classList.remove('is-booting');
 				term.classList.add('is-live');
 			} else {
@@ -586,8 +588,9 @@
 			host.appendChild(frame);
 			// A frame that never answers must not leave "connecting" on screen
 			// for good. It is left to finish loading — if it reports in later it
-			// still swaps in — but the hero stops waiting on it.
-			setTimeout(fallback, 12000);
+			// still swaps in — but the hero stops waiting on it. The wait
+			// includes the world's own three-second connect animation.
+			setTimeout(fallback, 15000);
 		}
 
 		if (window.requestIdleCallback) requestIdleCallback(boot, { timeout: 2500 });

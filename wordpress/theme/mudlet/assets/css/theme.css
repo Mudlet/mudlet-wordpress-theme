@@ -592,9 +592,9 @@ button{font:inherit; color:inherit}
   background:var(--t-bg)}
 #site .term__body,#site .term__boot,#site .term__cmd{z-index:1}
 /* A hard cut, not a fade. The client prints the same two lines the cover is
-   showing, so lifting it changes nothing on screen — and then the client's
-   own "*** connected ***" arrives underneath them, which is what connecting
-   actually looks like. A cross-fade here read as a web page swapping an
+   showing, and the cover lifts the moment it swaps the second for its own
+   "*** connected ***" and the room under it, so the cut lands on exactly what
+   connecting looks like. A cross-fade here read as a web page swapping an
    image; this reads as a client. */
 #site .heroterm.is-live .term__body,
 #site .heroterm.is-live .term__boot,

@@ -1,11 +1,36 @@
 import { createRoot } from 'react-dom/client';
-import { MudletWebApp, type BrandConfig } from '@mudlet/mudlet-web';
+import { MudletWebApp, type BrandConfig, type BrandPackage } from '@mudlet/mudlet-web';
 import '@mudlet/mudlet-web/styles.css';
 import './embed.css';
 import { AutoLanding } from './AutoLanding';
 import demoPackageUrl from './assets/mudlet-demo.mpackage?url';
 import runLuaCodeUrl from './assets/run-lua-code.mpackage?url';
 import { DEMO_PACKAGE_VERSION } from './assets/mudlet-demo.version';
+
+// seed.lua asks the site that frames the demo about itself, and getHTTP needs
+// an absolute URL for that (it reads a bare "/path" as a file in the profile).
+// The library has no way to hand Lua a value, so the origin rides in as a
+// one-script package. A file:// copy has no origin and so no site to ask.
+function siteOriginPackage(): BrandPackage[] {
+    const { protocol, origin } = window.location;
+    if (protocol !== 'http:' && protocol !== 'https:') return [];
+    // init.lua does `demo = demo or {}`, so the two scripts may run in either order.
+    const lua = `demo = demo or {} demo.siteOrigin = ${JSON.stringify(origin)}`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MudletPackage>
+<MudletPackage version="1.001"><ScriptPackage><Script isActive="yes" isFolder="no">
+<name>site origin</name><packageName>mudlet-demo-origin</packageName>
+<script>${lua.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</script><eventHandlerList />
+</Script></ScriptPackage></MudletPackage>`;
+    return [{
+        name: 'mudlet-demo-origin',
+        filename: 'mudlet-demo-origin.xml',
+        url: `data:text/xml;charset=utf-8,${encodeURIComponent(xml)}`,
+        // Its own source, so a different origin or script reinstalls it.
+        version: lua,
+        removable: false,
+    }];
+}
 
 const brand: BrandConfig = {
     appName: 'Mudlet',
@@ -39,6 +64,7 @@ const brand: BrandConfig = {
             version: '6',
             removable: false,
         },
+        ...siteOriginPackage(),
     ],
     // Matches the hero's terminal palette, so the swap from the static poster
     // to the live client isn't a colour change.
@@ -86,25 +112,35 @@ HTMLElement.prototype.focus = function (options?: FocusOptions) {
 
 createRoot(document.getElementById('root')!).render(<MudletWebApp brand={brand} />);
 
-// The page keeps its static terminal on screen until the client has actually
-// printed something — booting React, the Lua VM and PCRE2 takes a beat, and a
-// cross-fade into a live session reads better than one into an empty console.
+// The page keeps its static terminal on screen until the world has printed its
+// first room. Not the boot line: the page may already have given up and be
+// playing its scripted session, and only a room can replace that without
+// looking like a step backwards - and a console that stalls after its boot
+// line would otherwise be uncovered as a dead "connecting...".
 // Polling beats an event here: nothing in the library announces "first line
 // rendered", and the DOM is the thing the visitor is waiting for.
 (function announceReady() {
+    // The page swaps in a late report rather than ignoring it, so giving up
+    // early only throws away a client that was about to work on a slow phone.
+    const GIVE_UP_MS = 60000;
+    // Long enough to outlast a lock that is merely changing hands.
+    const BLOCKED_MS = 2000;
     const started = Date.now();
+    let blockedSince = 0;
     const tick = window.setInterval(() => {
         const out = document.querySelector('.output-container');
-        // The demo package's own boot line — the page is showing an identical
-        // copy, and lifts it the moment this lands.
-        const ready = out?.textContent?.includes('connecting') ?? false;
-        // A profile is single-owner across tabs, so a second tab on the same
-        // origin gets ProfileBusyScreen — "open in another tab" — and would
-        // otherwise sit there until the page's own timeout gave up. Report the
-        // failure at once instead, so the hero falls straight back to its
-        // scripted terminal and the visitor never sees the message.
-        const busy = !ready && document.querySelector('.profile-busy') !== null;
-        if (!ready && !busy && Date.now() - started < 10000) return;
+        // boot.lua swaps its connecting line for this one and prints the room
+        // under it in the same call.
+        const ready = out?.textContent?.includes('*** connected ***') ?? false;
+        // A profile is single-owner across tabs, and a tab that cannot have
+        // one gets ProfileBusyScreen's "open in another tab". Every boot also
+        // passes through that component's "Opening…" state, under the same
+        // .profile-busy class, while the lock and the profile's storage come
+        // up - only the screens that wait on somebody else carry a message.
+        const blocked = !ready && document.querySelector('.profile-busy-msg') !== null;
+        blockedSince = blocked ? blockedSince || Date.now() : 0;
+        const busy = blocked && Date.now() - blockedSince >= BLOCKED_MS;
+        if (!ready && !busy && Date.now() - started < GIVE_UP_MS) return;
         window.clearInterval(tick);
         window.parent?.postMessage({ type: 'mudlet-demo:ready', ok: ready }, '*');
     }, 120);
