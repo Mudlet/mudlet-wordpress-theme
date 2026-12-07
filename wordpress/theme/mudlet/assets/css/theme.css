@@ -111,7 +111,7 @@ button{font:inherit; color:inherit}
    darkens in both themes: the night stone's light text drops below AA on a
    lighter one. Declared here rather than beside the scene tokens so that it
    resolves against whichever --stone the theme block above it set. */
-#site{ --slab:var(--stone); --slab-lit:var(--stone-shade); --slab-sh:none }
+#site{ --slab:var(--stone); --slab-lit:var(--stone-shade) }
 
 #site{font-family:var(--body)}
 #site h1,#site h2,#site h3{margin:0; font-family:var(--carve-face);
@@ -434,8 +434,11 @@ button{font:inherit; color:inherit}
    buttons above the fold; 900px is the smallest opening the copy still fits.
    No z-index on .hero, .ground or .plinthed: they are ancestors of #term, and
    a stacking context there would trap the expanded panel under the scrim. */
-#site .hero{--H:clamp(900px,min(104vw,(100svh - 3.9rem) / .93),1560px); position:relative; overflow:hidden; min-height:var(--H);
+#site .hero{--H:clamp(900px,min(104vw,(100vh - 3.9rem - 1px) / .93),1560px); position:relative; overflow:hidden; min-height:var(--H);
   background:linear-gradient(180deg,var(--sky) 0%,var(--sky-mid) 30%,var(--sky-low) 57%)}
+/* the 1px is the bar's bottom border; custom properties are not checked when
+   parsed, so svh must sit behind @supports or older browsers lose --H outright */
+@supports (height:1svh){ #site .hero{--H:clamp(900px,min(104vw,(100svh - 3.9rem - 1px) / .93),1560px)} }
 #site .hero__arch{position:absolute; top:0; left:50%; width:var(--H); height:var(--H); max-width:none;
   translate:-50% 0; z-index:4; pointer-events:none; filter:var(--arch-filter)}
 /* The opening is .44H wide where the heading starts and .57H by the lead, so
@@ -462,7 +465,7 @@ button{font:inherit; color:inherit}
 #site .hl-f0{stop-color:var(--hill-near-a)} #site .hl-f1{stop-color:var(--hill-near-b)}
 #site .plinthed{position:relative; max-width:min(660px,calc(var(--H)*.44)); margin:0 auto}
 #site .plinth{position:relative; z-index:3; width:74%; height:42px; margin:14px auto 0;
-  background:var(--slab); border:1.5px solid var(--stone-edge); border-radius:8px; box-shadow:var(--slab-sh)}
+  background:var(--slab); border:1.5px solid var(--stone-edge); border-radius:8px}
 @media (max-width:760px){
   #site .hero{--H:260vw; min-height:0}
   #site .sky{min-height:0; padding-top:calc(var(--H)*.25); padding-bottom:1rem}
@@ -698,7 +701,7 @@ button{font:inherit; color:inherit}
    stands in. Sections sit above it and the path runs behind them.
    Every data-x is .5: theme.js takes it as a fraction of the window, and only
    the middle lands in the same place in the content at every width. So the
-   path keeps to a lane down the middle, --lane wide (it is 184px), text keeps
+   path keeps to a lane down the middle, --lane wide (the path itself is 184px), text keeps
    to the columns either side, and only a tile with a surface of its own may
    stand across the lane. */
 #site .walk{--lane:260px; position:relative; padding-block:.5rem 6rem;
@@ -724,8 +727,7 @@ button{font:inherit; color:inherit}
    mattering, which is the whole reason the old panel could not work. */
 #site .showcase{padding-block:var(--secpad)}
 
-#site .cards{display:grid; grid-template-columns:1fr 1fr; column-gap:var(--lane); row-gap:2.75rem}
-#site .cards > *{min-width:0}
+#site .cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--lane); row-gap:2.75rem}
 @media (max-width:760px){ #site .cards{grid-template-columns:1fr; row-gap:2.25rem} }
 
 #site .card{display:flex; flex-direction:column; gap:.55rem}
@@ -799,7 +801,7 @@ button{font:inherit; color:inherit}
 
 #site .shots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; align-items:start}
 #site .shot{display:block; padding:7px; background:var(--slab); border:1.5px solid var(--stone-edge);
-  border-radius:8px; box-shadow:var(--slab-sh)}
+  border-radius:8px}
 #site .shot:hover{background:var(--slab-lit)}
 @media (max-width:760px){
   #site .shots{grid-template-columns:1fr; gap:1.4rem}
@@ -1073,9 +1075,9 @@ button{font:inherit; color:inherit}
 #site .games{padding-block:var(--secpad)}
 /* an odd number of columns, so a tile and not a gap stands over the lane */
 #site .pgrid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.25rem}
-#site .pcard{min-width:0; display:flex; flex-direction:column; gap:.15rem;
+#site .pcard{display:flex; flex-direction:column; gap:.15rem;
   padding:.7rem .75rem .9rem; text-decoration:none; background:var(--slab);
-  border:1.5px solid var(--stone-edge); border-radius:8px; box-shadow:var(--slab-sh)}
+  border:1.5px solid var(--stone-edge); border-radius:8px}
 #site .pcard:hover{background:var(--slab-lit)}
 @media (max-width:1060px){ #site .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:760px){ #site .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -1103,8 +1105,7 @@ button{font:inherit; color:inherit}
 #site .split h2{font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.08; margin-bottom:1.2rem}
 #site .split p{color:var(--ink-soft); margin-bottom:1rem}
 #site .split__note{margin-top:1rem}
-#site .walk .split{grid-template-columns:1fr 1fr; column-gap:var(--lane)}
-#site .walk .split > div{min-width:0}
+#site .walk .split{grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--lane)}
 @media (max-width:760px){ #site .walk .split{grid-template-columns:1fr} }
 #site .quote{margin:0 0 1.2rem; padding:0 0 0 1.1rem; border-left:5px solid var(--path-shade);
   font-size:1.12rem; line-height:1.55; color:var(--ink)}
@@ -1124,20 +1125,19 @@ button{font:inherit; color:inherit}
 #site .ncard h3{font-size:1.5rem; line-height:1.15}
 #site .ncard p{color:var(--ink-soft); line-height:1.55}
 #site .ncard time{font-family:var(--mono); font-size:.92rem; color:var(--ink-soft); margin-top:auto}
-#site .newsband .head{margin-bottom:1.75rem}
+#site .walk > .newsband .head, #site .newsband .head{margin-bottom:1.75rem}
 #site .walk .ncards{grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem}
 @media (max-width:760px){ #site .walk .ncards{grid-template-columns:1fr} }
 
 /* — hop in: four ways in, standing in the clearing the path ends at — */
-#site .hopin{padding-block:var(--secpad)}
 #site .hopin .sub{font-size:1.15rem; max-width:30rem}
 /* the heading is #fork: theme.js rings it with the clearing, reaching 70px
    past it all round, and the four ways start below that */
 @media (min-width:761px){
   #site .walk .hopin{padding-top:5rem}
   #site .walk .hopin .head{max-width:34rem; margin-inline:auto; text-align:center}
-  #site .hopin .head .eyebrow{justify-content:center}
-  #site .hopin .head .sub{margin-inline:auto}
+  #site .walk .hopin .head .eyebrow{justify-content:center}
+  #site .walk .hopin .head .sub{margin-inline:auto}
 }
 #site .hops{display:grid; gap:2rem; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:7.5rem}
 @media (max-width:1060px){ #site .hops{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2.25rem} }

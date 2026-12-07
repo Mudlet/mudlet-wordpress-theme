@@ -690,17 +690,26 @@
 		function onKey(e) { if (e.key === 'Escape') close(); }
 
 		// Keys typed into the client stay in its document, and focusClient() puts
-		// the visitor there. Only from the command line or with nothing focused:
-		// anywhere else Escape belongs to the client's own menus and dialogs.
+		// the visitor there. From the command line Escape is taken before the
+		// client sees it: its own Escape there changes state, and the re-render
+		// refocuses the input, pulling focus back out of the host page. With
+		// nothing focused Escape is ours only if the client did not use it;
+		// anywhere else it belongs to the client's menus and dialogs.
 		// Bound on every load, because a reloaded frame is a new window.
+		function onClientKeyCapture(e) {
+			if (e.key !== 'Escape' || e.isComposing || !e.target.closest || !e.target.closest('.command-bar')) return;
+			e.stopPropagation();
+			e.preventDefault();
+			close();
+		}
 		function onClientKey(e) {
-			var t = e.target;
-			if (e.key !== 'Escape' || !t.closest) return;
-			if (t.closest('.command-bar') || t === t.ownerDocument.body) close();
+			if (e.key === 'Escape' && !e.defaultPrevented && e.target === e.target.ownerDocument.body) close();
 		}
 		term.addEventListener('load', function (e) {
 			var win = e.target.tagName === 'IFRAME' && e.target.contentWindow;
-			if (win) win.addEventListener('keydown', onClientKey);
+			if (!win) return;
+			win.addEventListener('keydown', onClientKeyCapture, true);
+			win.addEventListener('keydown', onClientKey);
 		}, true);
 
 		// Otherwise focus stays on this button in the host page, where Firefox's
@@ -740,6 +749,8 @@
 			fly(viewRect(origin), false, GROW, function () { busy = false; });
 		}
 
+		function reclaim() { window.removeEventListener('blur', reclaim); btn.focus(); }
+
 		function close() {
 			if (!scrim || busy) return;
 			document.removeEventListener('keydown', onKey);
@@ -751,6 +762,10 @@
 				if (scrim) { scrim.remove(); scrim = null; }
 				btn.setAttribute('aria-expanded', 'false');
 				btn.focus();
+				// The client refocuses its command line when it re-renders for the
+				// smaller box; without a flight that lands after this, so hand it back.
+				window.addEventListener('blur', reclaim);
+				setTimeout(function () { window.removeEventListener('blur', reclaim); }, 400);
 				busy = false;
 			};
 
