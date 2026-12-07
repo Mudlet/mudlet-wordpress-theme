@@ -26,8 +26,8 @@ function siteOriginPackage(): BrandPackage[] {
         name: 'mudlet-demo-origin',
         filename: 'mudlet-demo-origin.xml',
         url: `data:text/xml;charset=utf-8,${encodeURIComponent(xml)}`,
-        // Its own source, so a different origin or script reinstalls it.
-        version: lua,
+        // No version: a bare .xml package has no config.lua to store one, so
+        // the client reinstalls it on every load whatever is passed here.
         removable: false,
     }];
 }
