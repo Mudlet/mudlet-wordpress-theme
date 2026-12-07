@@ -1,11 +1,36 @@
 import { createRoot } from 'react-dom/client';
-import { MudletWebApp, type BrandConfig } from '@mudlet/mudlet-web';
+import { MudletWebApp, type BrandConfig, type BrandPackage } from '@mudlet/mudlet-web';
 import '@mudlet/mudlet-web/styles.css';
 import './embed.css';
 import { AutoLanding } from './AutoLanding';
 import demoPackageUrl from './assets/mudlet-demo.mpackage?url';
 import runLuaCodeUrl from './assets/run-lua-code.mpackage?url';
 import { DEMO_PACKAGE_VERSION } from './assets/mudlet-demo.version';
+
+// seed.lua asks the site that frames the demo about itself, and getHTTP needs
+// an absolute URL for that (it reads a bare "/path" as a file in the profile).
+// The library has no way to hand Lua a value, so the origin rides in as a
+// one-script package. A file:// copy has no origin and so no site to ask.
+function siteOriginPackage(): BrandPackage[] {
+    const { protocol, origin } = window.location;
+    if (protocol !== 'http:' && protocol !== 'https:') return [];
+    // init.lua does `demo = demo or {}`, so the two scripts may run in either order.
+    const lua = `demo = demo or {} demo.siteOrigin = ${JSON.stringify(origin)}`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MudletPackage>
+<MudletPackage version="1.001"><ScriptPackage><Script isActive="yes" isFolder="no">
+<name>site origin</name><packageName>mudlet-demo-origin</packageName>
+<script>${lua.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</script><eventHandlerList />
+</Script></ScriptPackage></MudletPackage>`;
+    return [{
+        name: 'mudlet-demo-origin',
+        filename: 'mudlet-demo-origin.xml',
+        url: `data:text/xml;charset=utf-8,${encodeURIComponent(xml)}`,
+        // Its own source, so a different origin or script reinstalls it.
+        version: lua,
+        removable: false,
+    }];
+}
 
 const brand: BrandConfig = {
     appName: 'Mudlet',
@@ -39,6 +64,7 @@ const brand: BrandConfig = {
             version: '6',
             removable: false,
         },
+        ...siteOriginPackage(),
     ],
     // Matches the hero's terminal palette, so the swap from the static poster
     // to the live client isn't a colour change.

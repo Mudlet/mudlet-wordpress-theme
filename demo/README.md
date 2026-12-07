@@ -355,10 +355,12 @@ GET /wp-json/mudlet/v1/demo
 The other end is `wordpress/theme/mudlet/inc/demo-seed.php`, which answers out
 of the same plugins the pages are drawn from — so the vault and `/download/`
 cannot disagree about a release, and the shelves and the games grid cannot
-disagree about how many games there are. The URL is site-relative because the
-frame is served from the site's own origin anyway; a second spelling
-(`/?rest_route=…`) is tried when the first fails, since `/wp-json/` needs
-pretty permalinks.
+disagree about how many games there are. The request goes to the frame's own
+origin, which is the site's: `src/main.tsx` hands `location.origin` to the Lua
+as a one-script package, because Mudlet Web's `getHTTP` reads a bare `/path`
+as a file in the profile and the library has no other way in. A second
+spelling (`/?rest_route=…`) is tried when the first fails, since `/wp-json/`
+needs pretty permalinks.
 
 `SITE`, in `site.lua`, is both the shape of that answer and the
 fallback: the July 2026 snapshot the rooms were composed against. It has to be
