@@ -684,20 +684,28 @@ button{font:inherit; color:inherit}
 #site .head h2{font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.08; margin-bottom:.6rem; text-wrap:balance}
 #site .head .sub{color:var(--ink-soft); max-width:52ch}
 #site .head h2:last-child, #site .head .eyebrow:last-child{margin-bottom:0}
-#site .showcase .cards + .head{margin-top:clamp(2.5rem,5vw,4rem)}
+#site .showcase .cards + .head{margin-top:3.5rem}
 
 /* — the walk: the logo's yellow path winding down the front page —
    #way is drawn by theme.js through every [data-x] anchor in here, from the
-   plinth under the hero's terminal to the clearing (#fork) the last section
-   stands in. Sections sit above it and the path runs behind them. */
-#site .walk{position:relative; padding-block:4rem 9rem;
+   plinth under the hero's terminal to the clearing (#fork) the closing heading
+   stands in. Sections sit above it and the path runs behind them.
+   Every data-x is .5: theme.js takes it as a fraction of the window, and only
+   the middle lands in the same place in the content at every width. So the
+   path keeps to a lane down the middle, --lane wide (it is 184px), text keeps
+   to the columns either side, and only a tile with a surface of its own may
+   stand across the lane. */
+#site .walk{--lane:260px; position:relative; padding-block:.5rem 6rem;
   background:linear-gradient(180deg,var(--meadow-near) 0,var(--meadow) 900px,var(--meadow-far) 100%)}
 #site #way{position:absolute; left:0; top:0; width:100%; height:100%; z-index:2; pointer-events:none}
-#site .walk > section{position:relative; z-index:3; padding-block:3.2rem; background:none; border:0}
+#site .walk > section{position:relative; z-index:3; padding-block:2.5rem; background:none; border:0}
+#site .walk > section .head{max-width:calc((100% - var(--lane)) / 2); margin-bottom:2.25rem}
+@media (max-width:1060px){ #site .walk{--lane:240px} }
 @media (max-width:760px){
   #site .walk{padding-top:7rem}
   /* the path runs down the right edge on a phone; keep the copy off it */
   #site .walk > section > .w{padding-right:calc(clamp(1.1rem,4vw,2rem) + 44px)}
+  #site .walk > section .head{max-width:none}
 }
 
 /* — signature: six cards, then three screenshots —
@@ -710,18 +718,12 @@ button{font:inherit; color:inherit}
    mattering, which is the whole reason the old panel could not work. */
 #site .showcase{padding-block:var(--secpad)}
 
-#site .cards, #site .walk .ncards{display:grid; grid-template-columns:1fr 1fr; column-gap:260px; row-gap:3.2rem; padding-bottom:5rem}
-#site .cards > *, #site .walk .ncards > *{min-width:0; max-width:31rem}
-#site .cards > :nth-child(even), #site .walk .ncards > :nth-child(even){transform:translateY(5.5rem); justify-self:start}
-#site .cards > :nth-child(odd), #site .walk .ncards > :nth-child(odd){justify-self:end}
-@media (max-width:1060px){ #site .cards, #site .walk .ncards{column-gap:180px} }
-@media (max-width:760px){
-  #site .cards, #site .walk .ncards{grid-template-columns:1fr; row-gap:2.6rem; padding-bottom:0}
-  #site .cards > :nth-child(n), #site .walk .ncards > :nth-child(n){justify-self:stretch; transform:none; max-width:none}
-}
+#site .cards{display:grid; grid-template-columns:1fr 1fr; column-gap:var(--lane); row-gap:2.75rem}
+#site .cards > *{min-width:0}
+@media (max-width:760px){ #site .cards{grid-template-columns:1fr; row-gap:2.25rem} }
 
 #site .card{display:flex; flex-direction:column; gap:.55rem}
-#site .card h3{font-size:1.75rem; line-height:1.1; margin-bottom:.45rem}
+#site .card h3{font-size:1.5rem; line-height:1.15; margin-bottom:.45rem}
 #site .card p{color:var(--ink-soft); text-wrap:pretty}
 
 /* One height for every figure, so the six titles sit on the same line whatever
@@ -770,7 +772,7 @@ button{font:inherit; color:inherit}
 
 #site .cardart__pill{display:inline-flex; align-items:center; gap:.4rem;
   padding:.2rem .65rem .2rem .55rem; background:var(--slab); border:1.5px solid var(--stone-edge);
-  border-radius:8px; color:var(--slab-ink); font-size:.95rem; font-weight:700; text-decoration:none}
+  border-radius:8px; color:var(--slab-ink); font-size:.95rem; font-weight:700; text-decoration:none; white-space:nowrap}
 #site .cardart__pill svg{width:.9rem; height:.9rem; flex:none}
 #site .cardart__pill:hover{background:var(--slab-lit)}
 #site .cardart__star{color:var(--carve)}
@@ -789,15 +791,12 @@ button{font:inherit; color:inherit}
    screenshots and are the same kind of aside, so they read as one device
    rather than as a heading and a footnote. */
 
-#site .shots{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:2.4rem; align-items:start}
+#site .shots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; align-items:start}
 #site .shot{display:block; padding:7px; background:var(--slab); border:1.5px solid var(--stone-edge);
   border-radius:8px; box-shadow:var(--slab-sh)}
-#site .shot:nth-child(2){margin-top:4rem}
-#site .shot:nth-child(3){margin-top:1.5rem}
 #site .shot:hover{background:var(--slab-lit)}
 @media (max-width:760px){
   #site .shots{grid-template-columns:1fr; gap:1.4rem}
-  #site .shot:nth-child(n){margin-top:0}
 }
 /* contain, not cover: the community shots run from 0.86 to 1.86 wide, so no
    one ratio can crop-to-fill without taking the sides off half of them.
@@ -814,6 +813,10 @@ button{font:inherit; color:inherit}
 #site .specs b{display:block; font:400 1.05rem var(--carve-face); letter-spacing:.2em;
   text-transform:uppercase; color:var(--eyebrow); margin-bottom:.3rem}
 #site .specs .sep{color:var(--carve); margin-inline:1.1ch}
+/* on the front page it closes the "What is Mudlet?" column, beside the lane */
+#site .split .specs{max-width:none; margin:1.75rem 0 0; text-align:left; font-size:1rem; line-height:1.8}
+#site .split .specs .sep{margin-inline:.6ch .3ch}
+#site .split .specs__item, #site .split .specs__more{white-space:nowrap}
 
 /* — page routing: the prototype carries two views in one document — */
 #site .page{display:none}
@@ -1062,16 +1065,14 @@ button{font:inherit; color:inherit}
 
 /* — games: stone slabs with a plate for each world's logo — */
 #site .games{padding-block:var(--secpad)}
-#site .games .head{max-width:560px}
-#site .pgrid{display:flex; flex-wrap:wrap; gap:1.4rem 1.2rem; margin-top:1rem}
-#site .pcard{width:calc((100% - 4 * 1.2rem) / 5); min-width:0; display:flex; flex-direction:column; gap:.15rem;
+/* an odd number of columns, so a tile and not a gap stands over the lane */
+#site .pgrid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.25rem}
+#site .pcard{min-width:0; display:flex; flex-direction:column; gap:.15rem;
   padding:.7rem .75rem .9rem; text-decoration:none; background:var(--slab);
   border:1.5px solid var(--stone-edge); border-radius:8px; box-shadow:var(--slab-sh)}
-#site .pcard:nth-child(3n+2){transform:translateY(14px)}
-#site .pcard:nth-child(4n){transform:translateY(-8px)}
 #site .pcard:hover{background:var(--slab-lit)}
-@media (max-width:1060px){ #site .pcard{width:calc((100% - 3 * 1.2rem) / 4)} }
-@media (max-width:760px){ #site .pcard{width:calc((100% - 1.2rem) / 2); transform:none !important} }
+@media (max-width:1060px){ #site .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:760px){ #site .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 /* Light plate: most bundled logos are drawn for a light page. */
 #site .plogo{height:52px; display:grid; place-items:center; background:var(--cream);
   border-radius:4px; overflow:hidden; padding:.3rem; margin-bottom:.45rem;
@@ -1084,6 +1085,8 @@ button{font:inherit; color:inherit}
 #site .pcard span{font-family:var(--mono); font-size:.88rem; color:var(--carve);
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 #site .pmore{justify-content:center; align-items:flex-start; background:var(--path); border-color:var(--path-shade)}
+/* fifteen games fill five or three columns exactly; the count takes a row of its own */
+@media (min-width:761px){ #site .pmore{grid-column:1 / -1; flex-direction:row; align-items:baseline; gap:.75rem} }
 #site .pmore:hover{background:var(--path)}
 #site .pmore b{font:400 2.4rem/1 var(--carve-face); color:var(--moss)}
 #site .pmore span{font-family:var(--body); font-size:1rem; white-space:normal; color:var(--ink-soft)}
@@ -1094,16 +1097,9 @@ button{font:inherit; color:inherit}
 #site .split h2{font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.08; margin-bottom:1.2rem}
 #site .split p{color:var(--ink-soft); margin-bottom:1rem}
 #site .split__note{margin-top:1rem}
-#site .walk .split{grid-template-columns:1fr 1fr; column-gap:260px}
-#site .walk .split > div{min-width:0; max-width:33rem}
-#site .walk .split > div:first-child{justify-self:end}
-#site .walk .split > div:last-child{margin-top:6rem}
-@media (max-width:1060px){ #site .walk .split{column-gap:180px} }
-@media (max-width:760px){
-  #site .walk .split{grid-template-columns:1fr}
-  #site .walk .split > div{justify-self:stretch !important; max-width:none}
-  #site .walk .split > div:last-child{margin-top:1rem}
-}
+#site .walk .split{grid-template-columns:1fr 1fr; column-gap:var(--lane)}
+#site .walk .split > div{min-width:0}
+@media (max-width:760px){ #site .walk .split{grid-template-columns:1fr} }
 #site .quote{margin:0 0 1.2rem; padding:0 0 0 1.1rem; border-left:5px solid var(--path-shade);
   font-size:1.12rem; line-height:1.55; color:var(--ink)}
 #site .quote p{color:var(--ink)}
@@ -1122,21 +1118,27 @@ button{font:inherit; color:inherit}
 #site .ncard h3{font-size:1.5rem; line-height:1.15}
 #site .ncard p{color:var(--ink-soft); line-height:1.55}
 #site .ncard time{font-family:var(--mono); font-size:.92rem; color:var(--ink-soft); margin-top:auto}
-#site .walk .ncard{background:none; border:0; border-radius:0; padding:0; gap:.3rem; box-shadow:none}
-#site .walk .ncard h3{font-size:1.9rem}
-#site .walk .ncard:hover h3{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px}
-#site .walk .ncard time{margin-top:.3rem}
+#site .newsband .head{margin-bottom:1.75rem}
+#site .walk .ncards{grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem}
+@media (max-width:760px){ #site .walk .ncards{grid-template-columns:1fr} }
 
 /* — hop in: four ways in, standing in the clearing the path ends at — */
 #site .hopin{padding-block:var(--secpad)}
-#site .hopin .head{max-width:560px}
 #site .hopin .sub{font-size:1.15rem; max-width:30rem}
-#site .hops{display:grid; gap:2rem; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:11rem}
-@media (max-width:1060px){ #site .hops{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2.6rem} }
-@media (max-width:760px){ #site .hops{grid-template-columns:1fr; margin-top:3rem} }
-#site .hop{display:flex; flex-direction:column; gap:.5rem; align-items:flex-start; padding-top:1.6rem}
+/* the heading is #fork: theme.js rings it with the clearing, reaching 70px
+   past it all round, and the four ways start below that */
+@media (min-width:761px){
+  #site .walk .hopin{padding-top:5rem}
+  #site .walk .hopin .head{max-width:34rem; margin-inline:auto; text-align:center}
+  #site .hopin .head .eyebrow{justify-content:center}
+  #site .hopin .head .sub{margin-inline:auto}
+}
+#site .hops{display:grid; gap:2rem; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:7.5rem}
+@media (max-width:1060px){ #site .hops{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2.25rem} }
+@media (max-width:760px){ #site .hops{grid-template-columns:1fr; margin-top:0} }
+#site .hop{display:flex; flex-direction:column; gap:.5rem; align-items:flex-start}
 #site .hop > svg{width:1.6rem; height:1.6rem; color:var(--moss)}
-#site .hop h3{font-size:1.75rem; line-height:1.1}
+#site .hop h3{font-size:1.5rem; line-height:1.15}
 #site .hop p{color:var(--ink-soft); flex:1; margin-bottom:.5rem}
 #site .hop__links{display:flex; gap:.5rem; flex-wrap:wrap}
 #site .hop__go{display:inline-block; border-radius:8px; background:var(--orange); color:var(--on-accent);
