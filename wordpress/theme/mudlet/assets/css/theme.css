@@ -707,16 +707,17 @@ button{font:inherit; color:inherit}
    the middle lands in the same place in the content at every width. So the
    path keeps to a lane down the middle, --lane wide (the path itself is 184px), text keeps
    to the columns either side, and only a tile with a surface of its own may
-   stand across the lane. */
+   stand across the lane.
+   At 1060px and under, the two columns beside a lane are too narrow to read,
+   so the path runs down the right edge instead, as theme.js draws it at the
+   same width, and --lane is only the gutter between the columns. */
 #site .walk{--lane:260px; position:relative; padding-block:.5rem 6rem;
   background:linear-gradient(180deg,var(--meadow-near) 0,var(--meadow) 900px,var(--meadow-far) 100%)}
 #site #way{position:absolute; left:0; top:0; width:100%; height:100%; z-index:2; pointer-events:none}
 #site .walk > section{position:relative; z-index:3; padding-block:2.5rem; background:none; border:0}
 #site .walk > section .head{max-width:calc((100% - var(--lane)) / 2); margin-bottom:2.25rem}
-@media (max-width:1060px){ #site .walk{--lane:240px} }
-@media (max-width:760px){
-  #site .walk{padding-top:7rem}
-  /* the path runs down the right edge on a phone; keep the copy off it */
+@media (max-width:1060px){
+  #site .walk{--lane:2.75rem; padding-top:7rem}
   #site .walk > section > .w{padding-right:calc(clamp(1.1rem,4vw,2rem) + 44px)}
   #site .walk > section .head{max-width:none}
 }
@@ -1139,6 +1140,8 @@ button{font:inherit; color:inherit}
    past it all round, and the four ways start below that */
 @media (min-width:761px){
   #site .walk .hopin{padding-top:5rem}
+  /* the path ends in the clearing, so nothing under it keeps off the edge */
+  #site .walk .hopin > .w{padding-right:clamp(1.1rem,4vw,2rem)}
   #site .walk .hopin .head{max-width:34rem; margin-inline:auto; text-align:center}
   #site .walk .hopin .head .eyebrow{justify-content:center}
   #site .walk .hopin .head .sub{margin-inline:auto}

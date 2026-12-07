@@ -2252,7 +2252,10 @@
 			var light = css.getPropertyValue('--path').trim() || '#fff6af';
 			var shade = css.getPropertyValue('--path-shade').trim() || '#f3cf48';
 			var W = walk.clientWidth, H = walk.clientHeight;
-			var narrow = matchMedia('(max-width:760px)').matches, top = walk.getBoundingClientRect().top;
+			// theme.css's breakpoints: to 1060px the path keeps to the right edge, and
+			// on a phone it runs off the bottom rather than ending in the clearing
+			var narrow = matchMedia('(max-width:1060px)').matches, phone = matchMedia('(max-width:760px)').matches;
+			var top = walk.getBoundingClientRect().top;
 			var trunk = narrow ? 84 : 184, edge = W + 8;
 			var pl = plinth.getBoundingClientRect();
 			// the canvas reaches up behind the hero's ground so the path leaves
@@ -2273,8 +2276,8 @@
 			var lead = [[pc, -lift, trunk * 0.8], [pc, out, trunk * 0.8]];
 			var pts = [];
 			if (narrow) {
-				pts.push([W * 0.66, out + 210, trunk]);
-				pts.push([edge, out + 420, trunk]);
+				pts.push([W * 0.66, out + 190, trunk]);
+				pts.push([edge, out + 340, trunk]);
 			}
 			var anchors = walk.querySelectorAll('[data-x]');
 			for (var i = 0; i < anchors.length; i++) {
@@ -2285,7 +2288,7 @@
 			}
 			var fork = document.getElementById('fork');
 			var clearing = null;
-			if (fork && !narrow) {
+			if (fork && !phone) {
 				var fb = fork.getBoundingClientRect();
 				clearing = { x: W / 2, y: (fb.top + fb.bottom) / 2 - top,
 					rx: Math.min(W / 2 - 8, fb.width / 2 + 70), ry: fb.height / 2 + 70 };
