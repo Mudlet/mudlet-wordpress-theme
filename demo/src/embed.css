@@ -112,3 +112,9 @@ html, body, #root { height: 100%; margin: 0; background: #13201a; }
  * Contain keeps the gesture inside the frame it started in. */
 .output-wrapper { overscroll-behavior: contain; }
 html, body { overscroll-behavior: none; }
+
+/* The client pins the tail itself, from a ResizeObserver, and takes any scroll
+ * that leaves the bottom for the visitor reading back. Scroll anchoring moves
+ * the wrapper on a re-wrap, and when the panel collapses in one step (reduced
+ * motion) that scroll lands before the observer does, and the console splits. */
+.output-wrapper { overflow-anchor: none; }
