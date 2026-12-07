@@ -434,18 +434,22 @@ button{font:inherit; color:inherit}
    buttons above the fold; 900px is the smallest opening the copy still fits.
    No z-index on .hero, .ground or .plinthed: they are ancestors of #term, and
    a stacking context there would trap the expanded panel under the scrim. */
-#site .hero{--H:clamp(900px,min(104vw,(100vh - 3.9rem - 1px) / .93),1560px); position:relative; overflow:hidden; min-height:var(--H);
+#site .hero{--vh:100vh; --H:clamp(900px,min(104vw,(var(--vh) - 3.9rem - 1px) / .93),1560px); position:relative; overflow:hidden; min-height:var(--H);
   background:linear-gradient(180deg,var(--sky) 0%,var(--sky-mid) 30%,var(--sky-low) 57%)}
 /* the 1px is the bar's bottom border; custom properties are not checked when
    parsed, so svh must sit behind @supports or older browsers lose --H outright */
-@supports (height:1svh){ #site .hero{--H:clamp(900px,min(104vw,(100svh - 3.9rem - 1px) / .93),1560px)} }
+@supports (height:1svh){ #site .hero{--vh:100svh} }
 #site .hero__arch{position:absolute; top:0; left:50%; width:var(--H); height:var(--H); max-width:none;
   translate:-50% 0; z-index:4; pointer-events:none; filter:var(--arch-filter)}
 /* The opening is .44H wide where the heading starts and .57H by the lead, so
    each gets its own measure. The lead and buttons do not scale with H, so on a
-   small arch they push the meadow down rather than spill into it. */
+   small arch they push the meadow down rather than spill into it. A window
+   too short for the smallest arch would leave the platform line under the
+   fold, so up to 14px comes off the space over the heading first; 20.5rem is the
+   copy from the heading down to that line. */
 #site .sky{position:relative; z-index:3; text-align:center; min-height:calc(var(--H)*.57);
-  padding-top:calc(var(--H)*.27); padding-bottom:1.5rem}
+  padding-top:clamp(calc(var(--H)*.27 - 14px),calc(var(--vh) - 3.9rem - 1px - 20.5rem),calc(var(--H)*.27));
+  padding-bottom:1.5rem}
 #site .sky .in{max-width:calc(var(--H)*.52 + 32px); margin:0 auto; padding-inline:1rem}
 #site .hero h1{position:relative; isolation:isolate; font-size:clamp(2.3rem,calc(var(--H)*.036),3.5rem);
   line-height:1.04; max-width:calc(var(--H)*.40); margin:0 auto 1.2rem; text-wrap:balance; color:var(--ink)}
