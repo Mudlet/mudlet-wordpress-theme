@@ -697,7 +697,7 @@
 		// anywhere else it belongs to the client's menus and dialogs.
 		// Bound on every load, because a reloaded frame is a new window.
 		function onClientKeyCapture(e) {
-			if (e.key !== 'Escape' || e.isComposing || !e.target.closest || !e.target.closest('.command-bar')) return;
+			if (!scrim || busy || e.key !== 'Escape' || e.isComposing || !e.target.closest || !e.target.closest('.command-bar')) return;
 			e.stopPropagation();
 			e.preventDefault();
 			close();
@@ -749,7 +749,7 @@
 			fly(viewRect(origin), false, GROW, function () { busy = false; });
 		}
 
-		function reclaim() { window.removeEventListener('blur', reclaim); btn.focus(); }
+		function reclaim() { window.removeEventListener('blur', reclaim); setTimeout(function () { btn.focus(); }); }
 
 		function close() {
 			if (!scrim || busy) return;
@@ -763,9 +763,11 @@
 				btn.setAttribute('aria-expanded', 'false');
 				btn.focus();
 				// The client refocuses its command line when it re-renders for the
-				// smaller box; without a flight that lands after this, so hand it back.
-				window.addEventListener('blur', reclaim);
-				setTimeout(function () { window.removeEventListener('blur', reclaim); }, 400);
+				// smaller box. A flight absorbs that; without one it lands after this.
+				if (still.matches) {
+					window.addEventListener('blur', reclaim);
+					setTimeout(function () { window.removeEventListener('blur', reclaim); }, 400);
+				}
 				busy = false;
 			};
 
