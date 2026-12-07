@@ -1144,6 +1144,9 @@ button{font:inherit; color:inherit}
 #site .hop__go:hover{background:var(--rust)}
 
 /* — footer: soil under the meadow, rounded where it meets it — */
+/* the arch rides 2.4rem up over the last section; on the front page the walk's
+   own bottom padding makes the room, elsewhere the last section has to */
+#site:not([data-page="home"]) .page > :last-child{padding-bottom:calc(var(--secpad) + 2.4rem)}
 #site .foot{position:relative; z-index:2; margin-top:-2.4rem; background:var(--soil); color:var(--soil-soft);
   border-radius:50% 50% 0 0 / 2.6rem 2.6rem 0 0; font-size:1rem; line-height:1.6}
 #site .foot .w{padding-block:5rem 0}
@@ -1195,7 +1198,6 @@ button{font:inherit; color:inherit}
 #site .feat__m{display:flex; align-items:center; gap:.75ch; flex-wrap:wrap; margin-top:1rem;
   font-family:var(--display); font-size:.78rem; color:var(--dim)}
 #site .feat__m .who{color:var(--ink); font-weight:600}
-#site .feat__m .dot{opacity:.4}
 /* the release, as a spec block */
 #site .relbox{border:1px solid var(--line); border-radius:11px; background:var(--band);
   padding:1rem 1.1rem; font-family:var(--display)}
@@ -1344,7 +1346,7 @@ button{font:inherit; color:inherit}
 #site .prow p{grid-column:2; font-size:.89rem; line-height:1.6; color:var(--dim);
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
 #site .prow__m{grid-column:2; margin-top:.3rem; font-family:var(--display); font-size:.75rem; color:var(--dim)}
-#site .prow__m .dot{opacity:.4; margin-inline:.6ch}
+#site .prow__m .dot{margin-inline:.6ch}
 #site .prow .tagpill{grid-column:3; grid-row:1; justify-self:end}
 @media (max-width:46rem){
   #site .prow{grid-template-columns:1fr auto; gap:.3rem .9rem}
@@ -1410,7 +1412,6 @@ button{font:inherit; color:inherit}
 #site .crumbs::before{content:'>'; color:var(--mark); font-weight:600}
 #site .crumbs a{text-decoration:none}
 #site .crumbs a:hover{color:var(--link)}
-#site .crumbs .sep{opacity:.4}
 #site .crumbs .here{color:var(--ink)}
 
 #site .phead{padding-bottom:1.6rem; border-bottom:1px solid var(--line); margin-bottom:2rem}
@@ -1422,7 +1423,6 @@ button{font:inherit; color:inherit}
 #site .byline{display:flex; align-items:center; gap:.75ch; flex-wrap:wrap;
   font-family:var(--display); font-size:.8rem; color:var(--dim)}
 #site .byline .who{color:var(--ink); font-weight:600}
-#site .byline .dot{opacity:.4}
 #site .avatar{width:2rem; height:2rem; flex:none; margin-right:.35ch; border-radius:50%;
   display:grid; place-items:center; font-size:.68rem; font-weight:600; letter-spacing:.02em;
   color:var(--link); background:var(--band); border:1px solid var(--line)}
