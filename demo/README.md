@@ -268,7 +268,9 @@ Vault to Makers Hall slid the exits 40px left under the cursor. And every box
 carries the 4px a label insets its text by before drawing it: Qt gives a
 `QTextDocument` that `documentMargin` and Mudlet Web reproduces it, so a box
 measured for the glyphs alone loses the last character's right-hand pixels — which
-on `up` is most of the `p`.
+on `up` is most of the `p`. On a console too narrow for that column and the widest
+row of exits together — a phone's — the name gives way and the exits start where
+it did: the console has just printed the name, and the exits are what gets clicked.
 
 **The bar follows the world by event.** `D.look()` raises `core.ROOM_EVENT` with
 the room's name and its exits, and `map.lua` listens with
