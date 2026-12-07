@@ -571,10 +571,9 @@
 				term.classList.remove('is-booting');
 				term.classList.add('is-live');
 			} else {
-				// Booted but never printed — a Mudlet profile is single-owner
-				// across tabs, so a second tab reports ok:false. Take the dead
-				// frame back out rather than leaving an invisible session eating
-				// memory behind the poster.
+				// Held on an "open in another tab" screen, or no room after a
+				// minute. Take the dead frame back out rather than leaving an
+				// invisible session eating memory behind the poster.
 				frame.remove();
 				frame = null;
 				fallback();

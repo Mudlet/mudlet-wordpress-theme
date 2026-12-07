@@ -145,15 +145,19 @@ Both sides of that scripted fallback have to agree: if you change the demo
 world's opening room, change the hero's static copy in
 `template-parts/home/hero.php` too.
 
-If the message never comes (slow frame, no build, or a second tab — a Mudlet
-profile is single-owner across tabs and the second one reports `ok: false`),
-the hero stays scripted after a 15s timeout. A page that "won't go live" is
-usually one of those, not a bug. A report that arrives after that still swaps
-in, which is why it waits for the room: a cover lifted on the boot line would
-replace the scripted room with a bare "connecting...", and leave it there if
-the world stalled. Every boot also passes through a transient "Opening…"
-screen under the same `.profile-busy` class as the second-tab one, so only
-the screens carrying `.profile-busy-msg` count as busy.
+If the message never comes (slow frame or no build), the hero stays scripted
+after a 15s timeout. A page that "won't go live" is usually one of those, not a
+bug. A second tab is not one of them: a Mudlet profile is single-owner across
+tabs, so `profileMode: 'perLogin'` gives each tab its own from
+`AutoLanding.tsx`'s pool and every tab reports `ok: true`. A report that
+arrives after the timeout still swaps in, which is why it waits for the room:
+a cover lifted on the boot line would replace the scripted room with a bare
+"connecting...", and leave it there if the world stalled. `ok: false`, which
+takes the frame out, is sent only for a frame held for 2s on a
+`.profile-busy-msg` screen such as "open in another tab", or one with no room
+after 60s. Every boot passes through a transient "Opening…" screen under the
+same `.profile-busy` class, which is why only the screens carrying
+`.profile-busy-msg` count, and the 2s outlasts a lock that is changing hands.
 
 ### Same origin is a hard requirement
 
