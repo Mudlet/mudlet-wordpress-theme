@@ -217,9 +217,11 @@ local BAR_CHAR, BAR_GAP = 6.6, 8
 -- pixels of its last character - which on a two-letter word is most of it, and
 -- 'up' was arriving as 'u' and a sliver.
 local BAR_INSET = 4
--- No room here has more than three ways out. The pool is built once and the
+-- No room here has more than four ways out. The pool is built once and the
 -- spares stay hidden: labels created per room would leak a set on every move.
 local EXIT_MAX = 4
+-- The map control's left edge, measured from the bar's right.
+local ICON_X = 42
 
 -- Nothing sets a vertical offset anywhere in this bar. A Mudlet label centres
 -- its text on its own — TLabel's default is Qt::AlignLeft | Qt::AlignVCenter —
@@ -326,7 +328,7 @@ function D.chrome()
 
     D.icon = Geyser.Label:new({
         name = 'demoMapIcon',
-        x = '-42px', y = '5px', width = '34px', height = '20px',
+        x = '-' .. ICON_X .. 'px', y = '5px', width = '34px', height = '20px',
     })
     -- A word, not a glyph. At 20px a map pictogram is a smudge, and this is
     -- the only control the embed has — it has to say what it does.
@@ -357,14 +359,6 @@ function D.chrome()
     end
 end
 
--- The bar's left half. Prefixed with the site's own wordmark mark, so the
--- client's status line and the page's logo read as the same voice.
-function D.barName()
-    if D.name and D.rooms[D.here] then
-        D.name:echo('&gt; ' .. D.rooms[D.here].title)
-    end
-end
-
 -- The width of the name's column, in characters, worked out once: the longest
 -- title in the world plus the '> ' D.barName() writes in front of it. Lazily,
 -- because this file is required before rooms/init.lua has finished assembling
@@ -380,13 +374,52 @@ local function nameCols()
     return cols
 end
 
+local PIPE_W = BAR_INSET + math.ceil(BAR_CHAR) + 1
+local function exitW(dir)
+    return BAR_INSET + math.ceil(#dir * BAR_CHAR) + 1
+end
+
+-- The widest row of ways out in the world, lazily for the same reason.
+local row
+local function widestRow()
+    if not row then
+        row = 0
+        for key in pairs(D.rooms) do
+            local w = -BAR_GAP
+            for _, dir in ipairs(D.waysOut(key)) do w = w + exitW(dir) + BAR_GAP end
+            row = math.max(row, w)
+        end
+    end
+    return row
+end
+
+-- Whether the name's column and the widest row both fit short of the map
+-- control. On a phone they do not, and the name gives way rather than the
+-- exits: the console has just printed it, and the exits are what gets clicked.
+-- Decided for the world rather than the room, so the exits still never slide.
+local function nameFits()
+    local x = 12 + BAR_INSET + math.ceil(nameCols() * BAR_CHAR) + BAR_GAP + PIPE_W + BAR_GAP
+    return x + widestRow() <= getMainWindowSize() - ICON_X - BAR_INSET
+end
+
+-- The bar's left half. Prefixed with the site's own wordmark mark, so the
+-- client's status line and the page's logo read as the same voice.
+function D.barName()
+    if not D.name or not D.rooms[D.here] then return end
+    if nameFits() then
+        D.name:echo('&gt; ' .. D.rooms[D.here].title)
+        D.name:show()
+    else
+        D.name:hide()
+    end
+end
+
 -- The ways out of this room, written after its name.
 --
 -- Left to right from where the name ends, which is why BAR_CHAR exists: the
 -- name is a label of its own and its width is the count of what was echoed
--- into it. The map control keeps the other end of the bar; nothing here can
--- reach it, because three directions and the longest room name in the world
--- come to less than half the console at its narrowest.
+-- into it. The map control keeps the other end of the bar, and nameFits() is
+-- what keeps the row short of it.
 function D.barExits()
     if not D.exits then return end
 
@@ -400,13 +433,14 @@ function D.barExits()
     -- wide as this room's: walking from the Release Vault to Makers Hall is six
     -- characters shorter, and exits that slid 40px left under the cursor would
     -- be a worse thing to have fixed in place than a little empty bar.
-    local x = 12 + BAR_INSET + math.ceil(nameCols() * BAR_CHAR) + BAR_GAP
+    local named, x = nameFits(), 12
+    if named then x = x + BAR_INSET + math.ceil(nameCols() * BAR_CHAR) + BAR_GAP end
 
-    if #dirs > 0 then
-        D.pipe:resize((BAR_INSET + math.ceil(BAR_CHAR) + 1) .. 'px', BAR_H .. 'px')
+    if named and #dirs > 0 then
+        D.pipe:resize(PIPE_W .. 'px', BAR_H .. 'px')
         D.pipe:move(x .. 'px', 0)
         D.pipe:show()
-        x = x + BAR_INSET + math.ceil(BAR_CHAR) + 1 + BAR_GAP
+        x = x + PIPE_W + BAR_GAP
     else
         D.pipe:hide()
     end
@@ -414,7 +448,7 @@ function D.barExits()
     for i, exit in ipairs(D.exits) do
         local dir = dirs[i]
         if dir then
-            local w = BAR_INSET + math.ceil(#dir * BAR_CHAR) + 1
+            local w = exitW(dir)
             exit:resize(w .. 'px', BAR_H .. 'px')
             exit:move(x .. 'px', 0)
             exit:echo(dir)

@@ -29,7 +29,7 @@ theme as `assets/demo/`, so the hero comes up live once it exists; without it
 the hero stays on its scripted terminal rather than framing a 404.
 
 The hero shows that scripted terminal until the client reports it has printed
-its first line, then cross-fades to the live session. If it stays scripted, the
+its first room, then cuts to the live session. If it stays scripted, the
 frame either never loaded or the profile is already open in another tab — a
 Mudlet profile is single-owner across tabs, so the second one falls back on
 purpose.

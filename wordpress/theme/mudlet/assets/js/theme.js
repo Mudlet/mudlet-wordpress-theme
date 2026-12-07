@@ -522,13 +522,13 @@
 	// Deliberately late and deliberately quiet. The client is a multi-megabyte
 	// bundle plus three wasm blobs, so it must not compete with the page: the
 	// iframe is only created after 'load', in idle time. Until the frame reports
-	// that it has actually printed something, the terminal holds a boot state —
-	// so the hero shows one client connecting once, rather than a scripted
-	// session that a second, different session then replaces.
+	// that its world has printed the first room, the terminal holds a boot
+	// state — so the hero shows one client connecting once, rather than a
+	// scripted session that a second, different session then replaces.
 	//
-	// Every exit from that state leads somewhere sensible: the frame prints and
-	// takes over; or it fails, or takes too long, or was never built at all, and
-	// the scripted session plays instead.
+	// Every exit from that state leads somewhere sensible: the room prints and
+	// the frame takes over; or it fails, or takes too long, or was never built
+	// at all, and the scripted session plays instead.
 	(function () {
 		var term = document.getElementById('term');
 		var host = term && term.querySelector('.herolive');
@@ -565,14 +565,15 @@
 			if (e.data.ok) {
 				settled = true;
 				// Both classes in one frame: the frame underneath is painted and
-				// already showing these same two lines, so there is nothing to tween.
+				// already showing the room, so there is nothing to tween. That
+				// holds for a late report as well, which replaces the scripted
+				// copy of that room with the real one.
 				term.classList.remove('is-booting');
 				term.classList.add('is-live');
 			} else {
-				// Booted but never printed — a Mudlet profile is single-owner
-				// across tabs, so a second tab reports ok:false. Take the dead
-				// frame back out rather than leaving an invisible session eating
-				// memory behind the poster.
+				// Held on an "open in another tab" screen, or no room after a
+				// minute. Take the dead frame back out rather than leaving an
+				// invisible session eating memory behind the poster.
 				frame.remove();
 				frame = null;
 				fallback();
@@ -586,8 +587,9 @@
 			host.appendChild(frame);
 			// A frame that never answers must not leave "connecting" on screen
 			// for good. It is left to finish loading — if it reports in later it
-			// still swaps in — but the hero stops waiting on it.
-			setTimeout(fallback, 12000);
+			// still swaps in — but the hero stops waiting on it. The wait
+			// includes the world's own three-second connect animation.
+			setTimeout(fallback, 15000);
 		}
 
 		if (window.requestIdleCallback) requestIdleCallback(boot, { timeout: 2500 });
@@ -689,6 +691,29 @@
 
 		function onKey(e) { if (e.key === 'Escape') close(); }
 
+		// Keys typed into the client stay in its document, and focusClient() puts
+		// the visitor there. From the command line Escape is taken before the
+		// client sees it: its own Escape there changes state, and the re-render
+		// refocuses the input, pulling focus back out of the host page. With
+		// nothing focused Escape is ours only if the client did not use it;
+		// anywhere else it belongs to the client's menus and dialogs.
+		// Bound on every load, because a reloaded frame is a new window.
+		function onClientKeyCapture(e) {
+			if (!scrim || busy || e.key !== 'Escape' || e.isComposing || !e.target.closest || !e.target.closest('.command-bar')) return;
+			e.stopPropagation();
+			e.preventDefault();
+			close();
+		}
+		function onClientKey(e) {
+			if (e.key === 'Escape' && !e.defaultPrevented && e.target === e.target.ownerDocument.body) close();
+		}
+		term.addEventListener('load', function (e) {
+			var win = e.target.tagName === 'IFRAME' && e.target.contentWindow;
+			if (!win) return;
+			win.addEventListener('keydown', onClientKeyCapture, true);
+			win.addEventListener('keydown', onClientKey);
+		}, true);
+
 		// Otherwise focus stays on this button in the host page, where Firefox's
 		// find-as-you-type takes the keystrokes and Chrome drops them.
 		function focusClient() {
@@ -703,6 +728,11 @@
 		function open() {
 			if (busy) return;
 			origin = pageRect(term);
+			// Before .is-wide, never after: focus lays the client out on the spot,
+			// and at the wide size its whole buffer fits, so the browser scrolls the
+			// output to the top. The flight then starts from the small box, and the
+			// client takes that scroll for the visitor reading back and splits.
+			focusClient();
 
 			scrim = document.createElement('div');
 			scrim.className = 'termscrim';
@@ -715,12 +745,13 @@
 			holdOpen(origin.h);
 			btn.setAttribute('aria-expanded', 'true');
 			document.addEventListener('keydown', onKey);
-			focusClient();
 
 			if (still.matches) return;
 			busy = true;
 			fly(viewRect(origin), false, GROW, function () { busy = false; });
 		}
+
+		function reclaim() { window.removeEventListener('blur', reclaim); setTimeout(function () { btn.focus(); }); }
 
 		function close() {
 			if (!scrim || busy) return;
@@ -733,6 +764,12 @@
 				if (scrim) { scrim.remove(); scrim = null; }
 				btn.setAttribute('aria-expanded', 'false');
 				btn.focus();
+				// The client refocuses its command line when it re-renders for the
+				// smaller box. A flight absorbs that; without one it lands after this.
+				if (still.matches) {
+					window.addEventListener('blur', reclaim);
+					setTimeout(function () { window.removeEventListener('blur', reclaim); }, 400);
+				}
 				busy = false;
 			};
 
@@ -2214,7 +2251,10 @@
 			var light = css.getPropertyValue('--path').trim() || '#fff6af';
 			var shade = css.getPropertyValue('--path-shade').trim() || '#f3cf48';
 			var W = walk.clientWidth, H = walk.clientHeight;
-			var narrow = matchMedia('(max-width:760px)').matches, top = walk.getBoundingClientRect().top;
+			// theme.css's breakpoints: to 1060px the path keeps to the right edge, and
+			// on a phone it runs off the bottom rather than ending in the clearing
+			var narrow = matchMedia('(max-width:1060px)').matches, phone = matchMedia('(max-width:760px)').matches;
+			var top = walk.getBoundingClientRect().top;
 			var trunk = narrow ? 84 : 184, edge = W + 8;
 			var pl = plinth.getBoundingClientRect();
 			// the canvas reaches up behind the hero's ground so the path leaves
@@ -2235,8 +2275,8 @@
 			var lead = [[pc, -lift, trunk * 0.8], [pc, out, trunk * 0.8]];
 			var pts = [];
 			if (narrow) {
-				pts.push([W * 0.66, out + 210, trunk]);
-				pts.push([edge, out + 420, trunk]);
+				pts.push([W * 0.66, out + 190, trunk]);
+				pts.push([edge, out + 340, trunk]);
 			}
 			var anchors = walk.querySelectorAll('[data-x]');
 			for (var i = 0; i < anchors.length; i++) {
@@ -2247,7 +2287,7 @@
 			}
 			var fork = document.getElementById('fork');
 			var clearing = null;
-			if (fork && !narrow) {
+			if (fork && !phone) {
 				var fb = fork.getBoundingClientRect();
 				clearing = { x: W / 2, y: (fb.top + fb.bottom) / 2 - top,
 					rx: Math.min(W / 2 - 8, fb.width / 2 + 70), ry: fb.height / 2 + 70 };

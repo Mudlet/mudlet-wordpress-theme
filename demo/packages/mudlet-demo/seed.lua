@@ -10,20 +10,20 @@ local MAKERS, findMaker = people.MAKERS, people.findMaker
 
 -- Asking the site -------------------------------------------------------------
 --
--- The endpoint is site-relative on purpose. The demo is framed from the site's
--- own origin — a hard requirement for unrelated reasons, see demo/README.md —
--- so the REST root is reachable from wherever the frame is served without the
--- world having to be told what site it is in. Two spellings of the one route
--- because /wp-json/ only exists with pretty permalinks on; the query form is
--- what a plain install answers, and is tried when the first fails.
-local SEED_URLS = {
+-- The demo is framed from the site's own origin - a hard requirement for
+-- unrelated reasons, see demo/README.md - and demo/src/main.tsx hands that
+-- origin in as D.siteOrigin, so the world is never told what site it is in.
+-- Two spellings of the one route because /wp-json/ only exists with pretty
+-- permalinks on; the query form is what a plain install answers, and is tried
+-- when the first fails.
+local SEED_PATHS = {
     '/wp-json/mudlet/v1/demo',
     '/?rest_route=/mudlet/v1/demo',
 }
 
 -- The longest the first room will wait for an answer, on top of the 1.5s the
 -- connect animation runs anyway. Everywhere there is no WordPress the request
--- fails immediately and none of this is spent.
+-- fails at once, and a page with no origin does not ask, so none of this is spent.
 local SEED_WAIT = 1.5
 
 -- Nothing that arrives is trusted and nothing is required: a field replaces
@@ -213,8 +213,9 @@ function D.askSite()
 
     local function ask()
         attempt = attempt + 1
-        if not SEED_URLS[attempt] then settle() return end
-        getHTTP(SEED_URLS[attempt])
+        local path = SEED_PATHS[attempt]
+        if not path or type(D.siteOrigin) ~= 'string' then settle() return end
+        getHTTP(D.siteOrigin .. path)
     end
 
     local function ours(url)

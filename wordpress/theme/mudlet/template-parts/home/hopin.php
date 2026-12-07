@@ -9,13 +9,13 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <section class="hopin">
 	<div class="w">
-		<div class="head" data-x=".76">
+		<div class="head" data-x=".5" id="fork">
 			<p class="eyebrow"><?php esc_html_e( 'hop in', 'mudlet' ); ?><span><?php esc_html_e( 'four ways', 'mudlet' ); ?></span></p>
 			<h2><?php esc_html_e( 'Hop in', 'mudlet' ); ?></h2>
 			<p class="sub"><?php esc_html_e( 'However you want to start — playing, reading, asking, or building.', 'mudlet' ); ?></p>
 		</div>
 
-		<div class="hops" id="fork">
+		<div class="hops">
 			<div class="hop">
 				<?php mudlet_icon( 'download' ); ?>
 				<h3><?php esc_html_e( 'Get Mudlet', 'mudlet' ); ?></h3>
