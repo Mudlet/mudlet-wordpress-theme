@@ -6,7 +6,7 @@
    WordPress is drawing the page - it is a companion, not an override layer, so
    a rule about how the site looks belongs here. */
 
-:root{ color-scheme:light; --orange:#24451c; --ember:#fff6af; --rust:#1c3016; --cream:#fdf1da; --teal:#82c0c7; }
+:root{ color-scheme:light; --orange:#24451c; --ember:#fff6af; --rust:#3b7028; --cream:#fdf1da; --teal:#82c0c7; }
 *,*::before,*::after{box-sizing:border-box}
 /* 17px: Alegreya Sans sets about a size smaller than the face it replaced, and
    every rem on the site was measured against that one. The background is the
@@ -52,7 +52,7 @@ button{font:inherit; color:inherit}
 
   --bg:#fbfdf4; --band:#eef7e1; --ink:#1c3016; --dim:#46593c; --line:#dcd0ad;
   --ink-d:var(--soil); --ink-d2:#675e4e; --line-d:var(--soil-line); --on-d:var(--soil-ink); --on-d-dim:var(--soil-soft);
-  --orange:#24451c; --rust:#1c3016; --mark:#8a6a3a;
+  --orange:#24451c; --rust:#3b7028; --mark:#8a6a3a;
   --link:#2c6a1c; --hl:#24451c; --accent2:#4d7a2e;
   --glow:rgba(36,69,28,.35);
   background:var(--bg); color:var(--ink); font-size:1.04rem; line-height:1.58;
@@ -90,7 +90,7 @@ button{font:inherit; color:inherit}
   --bg:#111a15; --band:#16221b; --card:#1b271f;
   --ink:#e7f0dc; --dim:#a9b99d; --line:#2f3e33;
   --ink-d:var(--soil); --ink-d2:#211d16; --line-d:var(--soil-line); --on-d:var(--soil-ink); --on-d-dim:var(--soil-soft);
-  --orange:#f0dc78; --rust:#fff0a0; --mark:#d9bd7c;
+  --orange:#f0dc78; --rust:#bfa443; --mark:#d9bd7c;
   --link:#e8d36a; --hl:#f0dc78; --accent2:#c9b860;
   --on-accent:#14200f;
   --glow:rgba(240,220,120,.25);
@@ -355,6 +355,9 @@ button{font:inherit; color:inherit}
 #site .btn{display:inline-flex; align-items:center; gap:.5rem; background:var(--orange); color:var(--on-accent);
   text-decoration:none; font-weight:700; padding:.62rem 1.15rem; border-radius:8px; cursor:pointer;
   border:1.5px solid transparent; transition:background-color .12s, border-color .12s}
+/* --rust is the hover: a lighter moss by day and a deeper gold by night, each
+   about 1.8:1 off the rest colour so the change reads, with the label above
+   5:1 on both. */
 #site .btn:hover{background:var(--rust)}
 #site .btn:active{translate:0 1px}
 #site .btn--xl{font-size:1.08rem; padding:.85rem 1.5rem}
