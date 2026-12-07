@@ -35,7 +35,7 @@ if ( ! $cards->have_posts() ) {
 ?>
 <section class="newsband">
 	<div class="w">
-		<div class="head" data-x=".76" style="margin-bottom:1.75rem">
+		<div class="head" data-x=".5">
 			<p class="eyebrow"><?php echo esc_html( $eyebrow ); ?><?php echo '' !== $note ? '<span>' . esc_html( $note ) . '</span>' : ''; ?></p>
 			<h2><?php echo esc_html( $heading ); ?></h2>
 		</div>

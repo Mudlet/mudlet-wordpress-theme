@@ -565,7 +565,7 @@
 	transition: .15s;
 }
 #site .gplay b { font-weight: 600; color: var(--ink); margin-inline: .55ch 1ch; }
-#site .gplay .sep { color: var(--mark); opacity: .55; margin-inline: .6ch; }
+#site .gplay .sep { color: var(--mark); margin-inline: .6ch; }
 #site .gplay__addr { border-bottom: 1px dashed var(--line); }
 #site a.gplay:hover { background: var(--band); color: var(--ink); }
 #site a.gplay:hover .gplay__addr { border-bottom-color: var(--accent2); }

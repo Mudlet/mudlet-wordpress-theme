@@ -25,9 +25,9 @@ if ( ! $mudlet_games ) {
 $mudlet_total = mudlet_game_count();
 $mudlet_rest  = max( 0, $mudlet_total - count( $mudlet_games ) );
 ?>
-<section class="games" style="padding-top:0">
+<section class="games">
 	<div class="w">
-		<div class="head" data-x=".76">
+		<div class="head" data-x=".5">
 			<p class="eyebrow"><?php esc_html_e( 'games', 'mudlet' ); ?><span>
 				<?php
 				printf(
@@ -49,7 +49,7 @@ $mudlet_rest  = max( 0, $mudlet_total - count( $mudlet_games ) );
 			</p>
 		</div>
 
-		<div class="pgrid" data-x=".76">
+		<div class="pgrid" data-x=".5">
 			<?php foreach ( $mudlet_games as $mudlet_game ) : ?>
 				<a class="pcard" href="<?php echo esc_url( $mudlet_game['url'] ); ?>">
 					<span class="plogo">

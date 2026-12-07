@@ -29,6 +29,24 @@ $mudlet_specs = mudlet_front_specs();
 			<?php foreach ( (array) $mudlet_about['intro'] as $mudlet_para ) : ?>
 				<p><?php echo wp_kses( (string) $mudlet_para, $mudlet_tags ); ?></p>
 			<?php endforeach; ?>
+			<?php // Everything the six cards above have no room to say. ?>
+			<?php if ( $mudlet_specs ) : ?>
+				<p class="specs"><span class="mk">&gt;</span><b><?php esc_html_e( 'features', 'mudlet' ); ?></b><?php
+					$mudlet_items = array_map(
+						static function ( $mudlet_spec ) {
+							return '<span class="specs__item">' . esc_html( $mudlet_spec ) . '</span>';
+						},
+						$mudlet_specs
+					);
+					// The trailing "and more" is the template's, not the list's: it is
+					// true of any list this long, and nobody should have to remember to
+					// type it as the last row or notice when a reorder buries it.
+					echo implode( '<span class="sep">·</span> ', $mudlet_items ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						. '<span class="sep">·</span> <span class="specs__more">'
+						. esc_html__( 'and more…', 'mudlet' )
+						. '</span>';
+				?></p>
+			<?php endif; ?>
 		</div>
 		<div>
 			<h2><?php esc_html_e( 'What are MUDs?', 'mudlet' ); ?></h2>
@@ -45,18 +63,5 @@ $mudlet_specs = mudlet_front_specs();
 			<?php endif; ?>
 			</div>
 		</div>
-
-		<?php // Everything the six cards above have no room to say. ?>
-		<?php if ( $mudlet_specs ) : ?>
-			<p class="specs" data-x=".5"><span class="mk">&gt;</span><b><?php esc_html_e( 'features', 'mudlet' ); ?></b><?php
-				// The trailing "and more" is the template's, not the list's: it is
-				// true of any list this long, and nobody should have to remember to
-				// type it as the last row or notice when a reorder buries it.
-				echo implode( '<span class="sep">·</span>', array_map( 'esc_html', $mudlet_specs ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					. '<span class="sep">·</span><span class="specs__more">'
-					. esc_html__( 'and more…', 'mudlet' )
-					. '</span>';
-			?></p>
-		<?php endif; ?>
 	</div>
 </section>
