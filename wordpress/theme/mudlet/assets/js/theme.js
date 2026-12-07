@@ -689,6 +689,20 @@
 
 		function onKey(e) { if (e.key === 'Escape') close(); }
 
+		// Keys typed into the client stay in its document, and focusClient() puts
+		// the visitor there. Only from the command line or with nothing focused:
+		// anywhere else Escape belongs to the client's own menus and dialogs.
+		// Bound on every load, because a reloaded frame is a new window.
+		function onClientKey(e) {
+			var t = e.target;
+			if (e.key !== 'Escape' || !t.closest) return;
+			if (t.closest('.command-bar') || t === t.ownerDocument.body) close();
+		}
+		term.addEventListener('load', function (e) {
+			var win = e.target.tagName === 'IFRAME' && e.target.contentWindow;
+			if (win) win.addEventListener('keydown', onClientKey);
+		}, true);
+
 		// Otherwise focus stays on this button in the host page, where Firefox's
 		// find-as-you-type takes the keystrokes and Chrome drops them.
 		function focusClient() {
