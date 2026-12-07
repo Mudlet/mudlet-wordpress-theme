@@ -45,7 +45,6 @@ button{font:inherit; color:inherit}
   --hill-near-a:#a5e771; --hill-near-b:#97de59;
   --path:#fff6af; --path-shade:#f3cf48; --eyebrow:#3e5a26;
   --stone:#f8e2ba; --stone-lit:#fdf1da; --stone-shade:#e3c897; --stone-edge:#a6926e;
-  --stone-in:rgba(93,85,70,.32); --stone-hi:rgba(255,250,236,.75); --stone-drop:rgba(60,52,36,.22);
   --carve:#664c26; --moss:#24451c; --ink-soft:#3e5634;
   --soil:#5d5546; --soil-ink:#f8e2ba; --soil-soft:#e2d3b2; --soil-line:#786e5c;
   --arch-filter:none;
@@ -83,7 +82,6 @@ button{font:inherit; color:inherit}
   --hill-near-a:#24441f; --hill-near-b:#1b3519;
   --path:#5a5228; --path-shade:#2e2a12; --eyebrow:#c4d79a;
   --stone:#5e5444; --stone-lit:#6b604e; --stone-shade:#423a2e; --stone-edge:#2b251c;
-  --stone-in:rgba(0,0,0,.35); --stone-hi:rgba(255,246,220,.18); --stone-drop:rgba(0,0,0,.45);
   --carve:#e2c98f; --moss:#f0dc78; --ink-soft:#bfcfb2;
   --soil:#17140f; --soil-ink:#e6d6b4; --soil-soft:#b3a283; --soil-line:#3a3328;
   --arch-filter:brightness(.6) saturate(.7) hue-rotate(-8deg);
@@ -107,13 +105,13 @@ button{font:inherit; color:inherit}
   --body:'Alegreya Sans','Gill Sans','Segoe UI',Candara,sans-serif;
   --mono:'Ubuntu Mono','DejaVu Sans Mono',Menlo,Consolas,monospace;
   --display:var(--mono); --dw:400; --dls:0; --dlh:1.1 }
-/* A dressed stone: the one raised surface of the world, shared by the arch's
-   buttons, the menus that drop out of the bar and every tile set on the path.
-   Declared here rather than beside the scene tokens so that it resolves
-   against whichever --stone the theme block above it set. */
-#site{ --slab:linear-gradient(155deg,var(--stone) 0%,var(--stone-shade) 100%);
-  --slab-lit:linear-gradient(155deg,var(--stone-lit),var(--stone));
-  --slab-sh:inset -3px -4px 7px var(--stone-in), inset 2px 2px 3px var(--stone-hi), 0 3px 7px var(--stone-drop) }
+/* A dressed stone: the surface shared by the arch's buttons, the menus that
+   drop out of the bar and every tile set on the path. Flat on purpose - a
+   bevel and inset highlights date the whole page. --slab-lit is the hover and
+   darkens in both themes: the night stone's light text drops below AA on a
+   lighter one. Declared here rather than beside the scene tokens so that it
+   resolves against whichever --stone the theme block above it set. */
+#site{ --slab:var(--stone); --slab-lit:var(--stone-shade); --slab-sh:none }
 
 #site{font-family:var(--body)}
 #site h1,#site h2,#site h3{margin:0; font-family:var(--carve-face);
@@ -158,7 +156,7 @@ button{font:inherit; color:inherit}
 #site .nav__top .crt{width:.7rem; height:.7rem; opacity:.7}
 #site .nav__sub{position:absolute; left:0; top:calc(100% + .5rem); z-index:5;
   margin:0; padding:.35rem; list-style:none; min-width:11rem; background:var(--slab);
-  border:1.5px solid var(--stone-edge); border-radius:8px; box-shadow:var(--slab-sh)}
+  border:1.5px solid var(--stone-edge); border-radius:8px; box-shadow:0 18px 34px -18px rgba(var(--sh),.5)}
 #site .nav__sub a{color:var(--slab-ink)}
 #site .nav__sub a:hover{background:var(--slab-lit)}
 #site .nav__sub[hidden]{display:none}
@@ -352,13 +350,16 @@ button{font:inherit; color:inherit}
 #site .lang__menu code{font-family:var(--display); font-size:.7rem; letter-spacing:.06em}
 @media (max-width:46rem){ #site .lang{display:none} }
 
+/* The transparent border is the width of the ghost's edge, so a solid button
+   and a ghost beside it come out the same height. */
 #site .btn{display:inline-flex; align-items:center; gap:.5rem; background:var(--orange); color:var(--on-accent);
-  text-decoration:none; font-weight:700; padding:.62rem 1.15rem; border-radius:8px; border:0; cursor:pointer}
+  text-decoration:none; font-weight:700; padding:.62rem 1.15rem; border-radius:8px; cursor:pointer;
+  border:1.5px solid transparent; transition:background-color .12s, border-color .12s}
 #site .btn:hover{background:var(--rust)}
+#site .btn:active{translate:0 1px}
 #site .btn--xl{font-size:1.08rem; padding:.85rem 1.5rem}
-#site .btn--ghost{background:var(--slab); color:var(--slab-ink); border:1.5px solid var(--stone-edge);
-  box-shadow:var(--slab-sh)}
-#site .btn--ghost:hover{background:var(--slab-lit)}
+#site .btn--ghost{background:var(--slab); color:var(--slab-ink); border-color:var(--stone-edge)}
+#site .btn--ghost:hover{background:var(--slab-lit); border-color:var(--carve)}
 /* Sized off the label rather than in rem, so the glyph tracks whatever the
    button's font-size is - the compact header variant included. */
 #site .btn svg{width:1em; height:1em; flex:none}
