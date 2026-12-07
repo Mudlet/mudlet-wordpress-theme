@@ -428,19 +428,24 @@ button{font:inherit; color:inherit}
 #site .horizon__near{fill:var(--bg)}
 
 /* — hero: the arch, the sky inside it, and the terminal on its plinth — */
-/* --H is the arch's own size; every vertical in the hero is a fraction of it
-   so the copy stays inside the opening at any width. No z-index on .hero,
-   .ground or .plinthed: they are ancestors of #term, and a stacking context
-   there would trap the expanded panel under the scrim. */
-#site .hero{--H:clamp(1180px,104vw,1560px); position:relative; overflow:hidden; min-height:var(--H);
+/* --H is the arch's own size, and the copy's place in the opening is a fraction
+   of it. The drawn stone ends at .93H, so sizing H off the window's height
+   makes the arch exactly fill the screen under the header and keeps the
+   buttons above the fold; 900px is the smallest opening the copy still fits.
+   No z-index on .hero, .ground or .plinthed: they are ancestors of #term, and
+   a stacking context there would trap the expanded panel under the scrim. */
+#site .hero{--H:clamp(900px,min(104vw,(100svh - 3.9rem) / .93),1560px); position:relative; overflow:hidden; min-height:var(--H);
   background:linear-gradient(180deg,var(--sky) 0%,var(--sky-mid) 30%,var(--sky-low) 57%)}
 #site .hero__arch{position:absolute; top:0; left:50%; width:var(--H); height:var(--H); max-width:none;
   translate:-50% 0; z-index:4; pointer-events:none; filter:var(--arch-filter)}
-#site .sky{position:relative; z-index:3; text-align:center; height:calc(var(--H)*.57);
-  padding-top:calc(var(--H)*.285)}
-#site .sky .in{max-width:calc(var(--H)*.40 + 32px); margin:0 auto; padding-inline:1rem}
+/* The opening is .44H wide where the heading starts and .57H by the lead, so
+   each gets its own measure. The lead and buttons do not scale with H, so on a
+   small arch they push the meadow down rather than spill into it. */
+#site .sky{position:relative; z-index:3; text-align:center; min-height:calc(var(--H)*.57);
+  padding-top:calc(var(--H)*.27); padding-bottom:1.5rem}
+#site .sky .in{max-width:calc(var(--H)*.52 + 32px); margin:0 auto; padding-inline:1rem}
 #site .hero h1{position:relative; isolation:isolate; font-size:clamp(2.3rem,calc(var(--H)*.036),3.5rem);
-  line-height:1.04; margin:0 0 1.2rem; text-wrap:balance; color:var(--ink)}
+  line-height:1.04; max-width:calc(var(--H)*.40); margin:0 auto 1.2rem; text-wrap:balance; color:var(--ink)}
 /* nowrap so "pure-text" never breaks across lines at its hyphen */
 #site .hero h1 em{font-style:normal; position:relative; white-space:nowrap; padding:0 .12em; color:var(--ink)}
 #site .hero h1 em::before{content:""; position:absolute; inset:.2em -.06em .02em; z-index:-1;
@@ -460,9 +465,9 @@ button{font:inherit; color:inherit}
   background:var(--slab); border:1.5px solid var(--stone-edge); border-radius:8px; box-shadow:var(--slab-sh)}
 @media (max-width:760px){
   #site .hero{--H:260vw; min-height:0}
-  #site .sky{height:auto; padding-top:calc(var(--H)*.25); padding-bottom:1rem}
+  #site .sky{min-height:0; padding-top:calc(var(--H)*.25); padding-bottom:1rem}
   #site .sky .in{max-width:none}
-  #site .hero h1{font-size:2.5rem}
+  #site .hero h1{font-size:2.5rem; max-width:none}
   #site .ground{padding-top:4.5rem; padding-bottom:2.5rem}
   #site .plinthed{max-width:none}
 }
